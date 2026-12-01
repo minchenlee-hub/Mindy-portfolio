@@ -77,6 +77,29 @@
         <!-- grid-cols 來排列作品，手機1欄，平板2欄，電腦3欄 -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
+            <!-- 作品卡片 0 (2027 羊年主視覺) -->
+            <div class="group fade-in-up delay-300">
+                <div class="relative overflow-hidden rounded-2xl bg-card mb-4 cursor-pointer softshadow transition-all" data-full="images/brand-2027-deer-full.jpg" onclick="openModal(this)">
+                    <!-- 圖片 -->
+                    <div class="aspect-[4/3] bg-card flex items-center justify-center text-slateLt relative overflow-hidden">
+                        <img src="images/brand-2027-deer-card.jpg" alt="2027 羊年主視覺設計 品牌指南" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <span class="absolute bottom-2 right-2 text-xs bg-ink/60 text-card px-2 py-1 rounded-full font-q font-bold">2026</span>
+                    </div>
+                    <div class="absolute inset-0 bg-slate/0 group-hover:bg-slate/10 transition-colors duration-300 pointer-events-none"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                        <span class="round bg-card/90 text-ink px-4 py-2 rounded-full softshadow text-sm font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                            <i class="fas fa-expand mr-2"></i>查看大圖
+                        </span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="round text-lg font-bold text-ink group-hover:text-slate transition-colors">
+                        2027 羊年主視覺logo設計
+                    </h3>
+                    <p class="font-q text-sm text-sub mt-1">Brand Guideline, Logo System, Typography</p>
+                </div>
+            </div>
+
             <!-- 作品卡片 1 -->
             <div class="group fade-in-up delay-300">
                 <div class="relative overflow-hidden rounded-2xl bg-card mb-4 cursor-pointer softshadow transition-all" onclick="openModal(this)">
@@ -324,7 +347,11 @@
             // 2. 抓取圖片
             const imgElement = element.querySelector('img');
 
-            if (imgElement) {
+            // 優先使用卡片上指定的大圖 (data-full)，否則用卡片縮圖的 src
+            const fullSrc = element.getAttribute('data-full');
+            if (fullSrc) {
+                modalImg.src = fullSrc;
+            } else if (imgElement) {
                 // 如果有 img 標籤，直接使用其 src
                 modalImg.src = imgElement.src;
             } else {
