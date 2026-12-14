@@ -47,6 +47,15 @@ tailwind.config = {
   .sway{animation:sway 6s ease-in-out infinite;transform-origin:50% 100%}
   @keyframes sway{0%,100%{transform:rotate(-1.3deg) translateY(0)}50%{transform:rotate(1.3deg) translateY(-6px)}}
   #mobile-menu{transition:all .25s ease}
+  @media(min-width:768px){
+    /* 點擊固定展開 or 鍵盤 Tab 聚焦：對話泡泡改為往下內嵌展開、錯位偏右 */
+    .exp.open .exp-toast,.exp.kb .exp-toast{position:static;width:auto;opacity:1;pointer-events:auto;transform:translateX(2rem)}
+    /* 展開內容：藍色外框線、左上尖角、字體放大 */
+    .exp.open .exp-toast>div,.exp.kb .exp-toast>div{border-color:#5E7193}
+    .exp.open .exp-toast ul,.exp.kb .exp-toast ul{font-size:13.5px}
+  }
+  #snapshot:not(.hidden) .snap-panel{animation:snapIn .35s cubic-bezier(.16,.84,.44,1)}
+  @keyframes snapIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-slate selection:text-paper overflow-x-hidden">
@@ -54,9 +63,12 @@ tailwind.config = {
 <!-- NAV -->
 <nav class="fixed top-0 inset-x-0 z-50 px-4 pt-4" id="navbar">
   <div class="max-w-6xl mx-auto bg-card/85 backdrop-blur softshadow rounded-full h-14 flex items-center justify-between px-5">
-    <a href="#" class="round text-xl font-extrabold flex items-center gap-2">
-      <img src="images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover">Minchen
-    </a>
+    <div class="flex items-center gap-2.5">
+      <a href="#" class="round text-xl font-extrabold flex items-center gap-2">
+        <img src="images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover">Minchen
+      </a>
+      <button type="button" onclick="openSnapshot()" aria-label="職涯快照" class="snap-btn group flex items-center gap-1.5 bg-slate/10 hover:bg-slate text-slate hover:text-card font-q font-semibold text-xs px-3 py-1.5 rounded-full transition"><i class="fas fa-chart-pie text-[11px]"></i><span class="hidden sm:inline">職涯快照</span></button>
+    </div>
     <div class="hidden md:flex items-center gap-1 font-q font-semibold text-sub">
       <a href="#about" class="px-4 py-2 rounded-full hover:bg-cloud/60 hover:text-ink transition">關於</a>
       <a href="#dowhat" class="px-4 py-2 rounded-full hover:bg-cloud/60 hover:text-ink transition">我會什麼</a>
@@ -91,7 +103,7 @@ tailwind.config = {
 
       <span class="font-hand text-slate text-3xl md:text-4xl relative z-10">Creative Visual</span>
       <h1 class="round font-extrabold leading-snug mt-2 relative z-10 text-3xl md:text-4xl max-w-lg pr-32 md:pr-0">
-        <span class="text-slate align-top">“</span>專注於創造<span class="pill-hi">有溫度</span>的設計及數位體驗<span class="text-slate">。</span>
+        <span class="text-slate align-top">“</span>專注於創造<span class="pill-hi whitespace-nowrap">有溫度</span>的設計及數位體驗<span class="text-slate">。</span>
       </h1>
 
       <!-- 手機版主視覺：縮小放在標題右方 -->
@@ -137,55 +149,24 @@ tailwind.config = {
       <span class="w-9 h-9 circ grid place-items-center text-slate"><i class="fas fa-arrow-right text-xs"></i></span>
     </div>
 
-    <div class="grid md:grid-cols-12 gap-10">
-      <!-- left -->
-      <div class="md:col-span-4 reveal-left">
-        <!-- 桌機版：大照片 + 卡片（直式） -->
-        <div class="hidden md:block">
-          <div class="relative mb-8">
-            <div class="bg-gradient-to-b from-slateLt to-slate rounded-[2.5rem] p-2.5 softshadow">
-              <img src="images/profile.jpg" alt="李旻眞 Mindy 形象照" class="w-full aspect-[4/5] object-cover object-top rounded-[2rem]">
-            </div>
-            <span class="font-hand text-slate text-2xl absolute -right-2 -bottom-3 bg-card px-3 rounded-full softshadow">Hi, I'm Mindy!</span>
+    <div class="relative">
+      <!-- 照片：浮動塞進內容、靠左上，文字環繞 -->
+      <div class="float-left w-36 sm:w-48 md:w-72 mr-5 md:mr-8 mb-3 md:mb-5 reveal-left">
+        <div class="relative">
+          <div class="bg-gradient-to-b from-slateLt to-slate rounded-[1.4rem] md:rounded-[2.5rem] p-1.5 md:p-2.5 softshadow">
+            <img src="images/profile.jpg" alt="李旻眞 Mindy 形象照" class="w-full aspect-[4/5] object-cover object-top rounded-[1rem] md:rounded-[2rem]">
           </div>
-          <div class="bg-slate text-card rounded-[1.8rem] p-6 softshadow">
-            <div class="round font-bold text-lg mb-3">Let's Work Together</div>
-            <div class="space-y-2.5 font-q text-sm">
-              <a href="mailto:minchen2100@gmail.com" class="flex items-center gap-3 hover:text-cloud transition"><i class="fas fa-envelope w-5 text-cloud"></i>minchen2100@gmail.com</a>
-              <div class="flex items-center gap-3"><i class="fas fa-phone w-5 text-cloud"></i>0972-121-323</div>
-              <div class="flex items-center gap-3"><i class="fas fa-map-marker-alt w-5 text-cloud"></i>Kaohsiung, Taiwan</div>
-              <a href="https://www.linkedin.com/in/旻真-李-196738181" target="_blank" class="flex items-center gap-3 hover:text-cloud transition"><i class="fab fa-linkedin-in w-5 text-cloud"></i>LinkedIn</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 手機版：卡片左右排（左:圖+標題 / 右:聯絡資訊） -->
-        <div class="md:hidden bg-slate text-card rounded-[1.8rem] p-5 softshadow">
-          <div class="flex gap-4">
-            <div class="shrink-0 w-28">
-              <img src="images/profile.jpg" alt="李旻眞 Mindy 形象照" class="w-28 h-32 object-cover object-top rounded-2xl ring-2 ring-card/30">
-              <div class="round font-bold text-base leading-tight mt-2.5">Let's Work Together</div>
-              <span class="font-hand text-cloud text-base">Hi, I'm Mindy!</span>
-            </div>
-            <div class="flex-1 self-center space-y-3 font-q text-[13px] min-w-0">
-              <a href="mailto:minchen2100@gmail.com" class="flex items-center gap-2.5 hover:text-cloud transition"><i class="fas fa-envelope w-4 text-cloud shrink-0"></i><span class="break-all">minchen2100@gmail.com</span></a>
-              <div class="flex items-center gap-2.5"><i class="fas fa-phone w-4 text-cloud shrink-0"></i>0972-121-323</div>
-              <div class="flex items-center gap-2.5"><i class="fas fa-map-marker-alt w-4 text-cloud shrink-0"></i>Kaohsiung, Taiwan</div>
-              <a href="https://www.linkedin.com/in/旻真-李-196738181" target="_blank" class="flex items-center gap-2.5 hover:text-cloud transition"><i class="fab fa-linkedin-in w-4 text-cloud shrink-0"></i>LinkedIn</a>
-            </div>
-          </div>
+          <span class="font-hand text-slate text-base md:text-2xl absolute -right-1 md:-right-2 -bottom-2 md:-bottom-3 bg-card px-2.5 md:px-3 rounded-full softshadow">Hi, I'm Mindy!</span>
         </div>
       </div>
 
-      <!-- right -->
-      <div class="md:col-span-8">
-        <h2 class="reveal-left round font-extrabold text-5xl md:text-6xl mb-5"><span class="text-slate text-4xl align-top">“</span>HELLO<span class="text-slate">.</span></h2>
+      <h2 class="reveal-left round font-extrabold text-4xl md:text-6xl mb-5"><span class="text-slate text-4xl align-top">“</span>HELLO<span class="text-slate">.</span></h2>
         <div class="reveal-left font-q text-sub leading-relaxed space-y-3 max-w-2xl mb-10 text-[15px]">
           <p>我是 <b class="text-ink">Mindy 旻眞</b>，畢業於大同大學工業設計系，目前就讀高雄師範大學視覺傳達設計碩士，擁有 10 年 UI 介面、使用者體驗與平面設計經驗。從一人設計到團隊型大型專案，從停車 App 到醫療系統，參與多項政府專案型系統、民間企業形象網站、醫療病歷透析系統，以及 SaaS 平台與商城的介面設計。</p>
           <p>我享受與客戶訪談、釐清需求的過程。現在電子化系統越來越普及，使用者年齡範圍也越來越廣——設計不該只有好看，更要好用。對我來說，從不同視角拆解問題、做出更友善的系統，是一段有趣的腦力激盪；我習慣先梳理使用者流程，再進入視覺與互動設計階段。</p>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-10">
+        <div class="clear-both grid sm:grid-cols-2 gap-10 pt-6">
           <div class="reveal-left">
             <div class="round font-bold text-lg mb-3 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Education</div>
             <div class="mb-3">
@@ -196,17 +177,19 @@ tailwind.config = {
               <div class="font-q font-bold text-sm">工業設計學系</div>
               <div class="font-q text-sub text-xs">大同大學 · 2012.09 – 2016.06</div>
             </div>
-            <div class="round font-bold text-lg mb-1 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Experience</div>
-            <p class="font-q text-sub text-[11px] mb-3 hidden md:flex items-center gap-1"><i class="fas fa-hand-pointer text-[10px] text-slate"></i>滑過看詳細內容</p>
-            <ul class="space-y-1.5">
-              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-card/70 md:focus:bg-card/70 focus:outline-none transition cursor-default">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="round font-bold text-lg inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Experience</div>
+              <p class="font-q text-sub text-[11px] hidden md:flex items-center gap-1 shrink-0"><i class="fas fa-hand-point-down text-[10px] text-slate"></i>滑過看詳細內容</p>
+            </div>
+            <ul class="space-y-1.5 md:pr-10">
+              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-cloud/60 focus:outline-none transition cursor-default">
                 <div class="font-q font-bold text-sm flex items-center gap-1.5">UI/UX 工程師 <span class="text-slate font-normal">· 玩藝國際</span><i class="fas fa-comment-dots text-[10px] text-slate/50 ml-auto hidden md:block group-hover:text-slate group-focus:text-slate transition"></i></div>
                 <div class="font-q text-sub text-xs">2026.01 – 2026.11</div>
                 <div class="font-q text-slate text-xs mt-1">直播 SaaS 與商城前後台設計，建置商城元件設計系統</div>
-                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:right-0 md:top-full md:z-30 md:mt-2 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus:opacity-100 md:group-focus:translate-y-0 md:transition md:duration-300">
-                  <div class="relative bg-ink text-cloud rounded-2xl rounded-tl-md softshadow p-4">
-                    <span class="hidden md:block absolute -top-1.5 left-6 w-3 h-3 bg-ink rotate-45 rounded-sm"></span>
-                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[11px] leading-relaxed">
+                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:top-full md:z-30 md:mt-2 md:w-80 md:max-w-[85vw] md:opacity-0 md:group-hover:opacity-100 md:transition-opacity md:duration-200">
+                  <div class="relative bg-card text-ink border border-slate/25 rounded-2xl rounded-tl-none softshadow p-4">
+                    <span class="hidden"></span>
+                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[13.5px] md:text-[11px] leading-relaxed">
                       <li>負責直播 SaaS 系統及商城設計，涵蓋前台結帳流程與後台訂單管理，兩邊皆進行使用者流程梳理。</li>
                       <li>優化前台購買操作流程與後台訂單介面，支援快速合併訂單與出貨，並統一視覺樣式與操作邏輯。</li>
                       <li>製作可互動 Prototype 供設計、PM 與利害關係人 review，確認後交付工程實作；系統已正式上線使用。</li>
@@ -215,14 +198,14 @@ tailwind.config = {
                   </div>
                 </div>
               </li>
-              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-card/70 md:focus:bg-card/70 focus:outline-none transition cursor-default">
+              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-cloud/60 focus:outline-none transition cursor-default">
                 <div class="font-q font-bold text-sm flex items-center gap-1.5">UI/UX <span class="text-slate font-normal">· 富博科技</span><i class="fas fa-comment-dots text-[10px] text-slate/50 ml-auto hidden md:block group-hover:text-slate group-focus:text-slate transition"></i></div>
                 <div class="font-q text-sub text-xs">2024.05 – 2025.09</div>
                 <div class="font-q text-slate text-xs mt-1">醫學中心系統改版，紙本流程電子化、醫囑畫面排版</div>
-                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:right-0 md:top-full md:z-30 md:mt-2 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus:opacity-100 md:group-focus:translate-y-0 md:transition md:duration-300">
-                  <div class="relative bg-ink text-cloud rounded-2xl rounded-tl-md softshadow p-4">
-                    <span class="hidden md:block absolute -top-1.5 left-6 w-3 h-3 bg-ink rotate-45 rounded-sm"></span>
-                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[11px] leading-relaxed">
+                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:top-full md:z-30 md:mt-2 md:w-80 md:max-w-[85vw] md:opacity-0 md:group-hover:opacity-100 md:transition-opacity md:duration-200">
+                  <div class="relative bg-card text-ink border border-slate/25 rounded-2xl rounded-tl-none softshadow p-4">
+                    <span class="hidden"></span>
+                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[13.5px] md:text-[11px] leading-relaxed">
                       <li>參與醫學中心醫療系統改版，將病人資料建檔、表單申請等紙本行政流程電子化；使用者包含行政人員、護理人員與醫師。</li>
                       <li>負責行政與護理流程的操作流程梳理與資訊架構，並與 SA、工程師討論規格與實作。</li>
                       <li>負責醫師使用的醫囑畫面排版設計。</li>
@@ -231,28 +214,28 @@ tailwind.config = {
                   </div>
                 </div>
               </li>
-              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-card/70 md:focus:bg-card/70 focus:outline-none transition cursor-default">
+              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-cloud/60 focus:outline-none transition cursor-default">
                 <div class="font-q font-bold text-sm flex items-center gap-1.5">網頁美工設計師 <span class="text-slate font-normal">· 葳橋資訊</span><i class="fas fa-comment-dots text-[10px] text-slate/50 ml-auto hidden md:block group-hover:text-slate group-focus:text-slate transition"></i></div>
                 <div class="font-q text-sub text-xs">2018.03 – 2024.03</div>
                 <div class="font-q text-slate text-xs mt-1">系統介面優化、靜態網頁切版，後期參與系統分析</div>
-                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:right-0 md:top-full md:z-30 md:mt-2 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus:opacity-100 md:group-focus:translate-y-0 md:transition md:duration-300">
-                  <div class="relative bg-ink text-cloud rounded-2xl rounded-tl-md softshadow p-4">
-                    <span class="hidden md:block absolute -top-1.5 left-6 w-3 h-3 bg-ink rotate-45 rounded-sm"></span>
-                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[11px] leading-relaxed">
+                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:top-full md:z-30 md:mt-2 md:w-80 md:max-w-[85vw] md:opacity-0 md:group-hover:opacity-100 md:transition-opacity md:duration-200">
+                  <div class="relative bg-card text-ink border border-slate/25 rounded-2xl rounded-tl-none softshadow p-4">
+                    <span class="hidden"></span>
+                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[13.5px] md:text-[11px] leading-relaxed">
                       <li>進行系統介面優化，製作靜態網頁提供工程師開發。</li>
                       <li>後期參與系統分析與設計，協助釐清需求與介面規格。</li>
                     </ul>
                   </div>
                 </div>
               </li>
-              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-card/70 md:focus:bg-card/70 focus:outline-none transition cursor-default">
+              <li tabindex="0" class="exp group relative rounded-xl p-2.5 -mx-2.5 md:hover:bg-cloud/60 focus:outline-none transition cursor-default">
                 <div class="font-q font-bold text-sm flex items-center gap-1.5">UI/UX <span class="text-slate font-normal">· 亞家科技</span><i class="fas fa-comment-dots text-[10px] text-slate/50 ml-auto hidden md:block group-hover:text-slate group-focus:text-slate transition"></i></div>
                 <div class="font-q text-sub text-xs">2016.09 – 2018.03</div>
                 <div class="font-q text-slate text-xs mt-1">專案視覺與介面優化、登入頁與品牌識別設計</div>
-                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:right-0 md:top-full md:z-30 md:mt-2 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus:opacity-100 md:group-focus:translate-y-0 md:transition md:duration-300">
-                  <div class="relative bg-ink text-cloud rounded-2xl rounded-tl-md softshadow p-4">
-                    <span class="hidden md:block absolute -top-1.5 left-6 w-3 h-3 bg-ink rotate-45 rounded-sm"></span>
-                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[11px] leading-relaxed">
+                <div class="exp-toast mt-2 md:pointer-events-none md:absolute md:left-0 md:top-full md:z-30 md:mt-2 md:w-80 md:max-w-[85vw] md:opacity-0 md:group-hover:opacity-100 md:transition-opacity md:duration-200">
+                  <div class="relative bg-card text-ink border border-slate/25 rounded-2xl rounded-tl-none softshadow p-4">
+                    <span class="hidden"></span>
+                    <ul class="list-disc pl-4 space-y-1.5 font-q text-[13.5px] md:text-[11px] leading-relaxed">
                       <li>負責多項專案視覺設計與介面優化。</li>
                       <li>參與登入頁視覺、名片識別與包裝設計。</li>
                     </ul>
@@ -291,7 +274,6 @@ tailwind.config = {
             </div>
           </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -362,6 +344,17 @@ tailwind.config = {
           <p class="font-q text-sub text-sm mt-1">行政系統大改版，紙本流程電子化。</p>
         </div>
       </a>
+      <a href="project/project05.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
+        <div class="h-48 overflow-hidden"><img src="project/images/project05/hero.jpg" alt="直播電商商城" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500"></div>
+        <div class="p-5">
+          <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">Web</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">Live Commerce</span></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="round text-xl font-bold group-hover:text-slate transition">直播電商商城</h3>
+            <span class="w-9 h-9 rounded-full bg-slate/10 text-slate grid place-items-center shrink-0 group-hover:bg-slate group-hover:text-card transition"><i class="fas fa-arrow-right text-sm group-hover:-rotate-45 transition"></i></span>
+          </div>
+          <p class="font-q text-sub text-sm mt-1">前台改版原型，涵蓋首頁、商品、購物車與結帳流程。</p>
+        </div>
+      </a>
       <a href="project/project02.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
         <div class="h-48 overflow-hidden"><img src="project/images/project02/rentApp.png" alt="租品 APP" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
         <div class="p-5">
@@ -382,17 +375,6 @@ tailwind.config = {
             <span class="w-9 h-9 rounded-full bg-slate/10 text-slate grid place-items-center shrink-0 group-hover:bg-slate group-hover:text-card transition"><i class="fas fa-arrow-right text-sm group-hover:-rotate-45 transition"></i></span>
           </div>
           <p class="font-q text-sub text-sm mt-1">無障礙體驗設計，協助使用者快速瀏覽。</p>
-        </div>
-      </a>
-      <a href="project/project05.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-48 overflow-hidden"><img src="project/images/project05/hero.jpg" alt="直播電商商城" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500"></div>
-        <div class="p-5">
-          <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">Web</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">Live Commerce</span></div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="round text-xl font-bold group-hover:text-slate transition">直播電商商城</h3>
-            <span class="w-9 h-9 rounded-full bg-slate/10 text-slate grid place-items-center shrink-0 group-hover:bg-slate group-hover:text-card transition"><i class="fas fa-arrow-right text-sm group-hover:-rotate-45 transition"></i></span>
-          </div>
-          <p class="font-q text-sub text-sm mt-1">前台改版原型，涵蓋首頁、商品、購物車與結帳流程。</p>
         </div>
       </a>
       <a href="project/project04.html" class="group bg-gradient-to-b from-slateLt to-slate rounded-[1.6rem] p-6 text-card softshadow hover:-translate-y-1.5 transition grid place-items-center text-center reveal md:col-span-2 lg:col-span-1">
@@ -465,10 +447,117 @@ tailwind.config = {
   </div>
 </footer>
 
+<!-- ===== CAREER SNAPSHOT 彈窗 ===== -->
+<div id="snapshot" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="職涯快照">
+  <div class="absolute inset-0 bg-ink/50 backdrop-blur-sm" onclick="closeSnapshot()"></div>
+  <div class="snap-panel relative mx-auto my-5 md:my-10 w-[92%] max-w-3xl max-h-[90vh] overflow-y-auto bg-paper rounded-[2rem] softshadow p-6 md:p-9">
+    <button type="button" onclick="closeSnapshot()" aria-label="關閉" class="absolute top-4 right-4 z-10 w-9 h-9 grid place-items-center rounded-full bg-card text-slate hover:bg-slate hover:text-card transition softshadow"><i class="fas fa-xmark"></i></button>
+
+    <div class="mb-6">
+      <span class="font-hand text-slate text-2xl">career snapshot</span>
+      <h2 class="round font-extrabold text-3xl md:text-4xl leading-tight">職涯快照<span class="text-slate">.</span></h2>
+    </div>
+
+    <!-- 數字 tiles -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="bg-card rounded-2xl softshadow p-4 text-center"><div class="round font-extrabold text-3xl md:text-4xl text-slate leading-none">10<span class="text-xl align-top">+</span></div><div class="font-q text-[11px] text-sub mt-1.5">年設計經驗</div></div>
+      <div class="bg-card rounded-2xl softshadow p-4 text-center"><div class="round font-extrabold text-3xl md:text-4xl text-slate leading-none">8</div><div class="font-q text-[11px] text-sub mt-1.5">精選作品</div></div>
+      <div class="bg-card rounded-2xl softshadow p-4 text-center"><div class="round font-extrabold text-3xl md:text-4xl text-slate leading-none">4</div><div class="font-q text-[11px] text-sub mt-1.5">公司經歷</div></div>
+      <div class="bg-card rounded-2xl softshadow p-4 text-center"><div class="round font-extrabold text-3xl md:text-4xl text-slate leading-none">5</div><div class="font-q text-[11px] text-sub mt-1.5">產業領域</div></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <!-- 技能雷達 -->
+      <div class="bg-card rounded-3xl softshadow p-5">
+        <div class="round font-bold text-base mb-1 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>技能雷達</div>
+        <svg viewBox="0 0 300 230" class="w-full" role="img" aria-label="技能雷達圖">
+          <!-- grid -->
+          <polygon points="150,27 224.2,80.9 195.9,168.1 104.1,168.1 75.8,80.9" fill="none" stroke="#C9D1E0" stroke-width="1"/>
+          <polygon points="150,53.5 199,89.1 180.3,146.7 119.7,146.7 101,89.1" fill="none" stroke="#C9D1E0" stroke-width="1"/>
+          <polygon points="150,79.3 174.4,97.1 165.1,125.8 134.9,125.8 125.6,97.1" fill="none" stroke="#C9D1E0" stroke-width="1"/>
+          <!-- axes -->
+          <line x1="150" y1="105" x2="150" y2="27" stroke="#C9D1E0" stroke-width="1"/>
+          <line x1="150" y1="105" x2="224.2" y2="80.9" stroke="#C9D1E0" stroke-width="1"/>
+          <line x1="150" y1="105" x2="195.9" y2="168.1" stroke="#C9D1E0" stroke-width="1"/>
+          <line x1="150" y1="105" x2="104.1" y2="168.1" stroke="#C9D1E0" stroke-width="1"/>
+          <line x1="150" y1="105" x2="75.8" y2="80.9" stroke="#C9D1E0" stroke-width="1"/>
+          <!-- data -->
+          <polygon points="150,38.7 216.8,83.3 182.1,149.2 113.3,155.5 89.2,85.2" fill="#5E7193" fill-opacity="0.22" stroke="#5E7193" stroke-width="2"/>
+          <circle cx="150" cy="38.7" r="3.5" fill="#5E7193"/><circle cx="216.8" cy="83.3" r="3.5" fill="#5E7193"/><circle cx="182.1" cy="149.2" r="3.5" fill="#5E7193"/><circle cx="113.3" cy="155.5" r="3.5" fill="#5E7193"/><circle cx="89.2" cy="85.2" r="3.5" fill="#5E7193"/>
+          <!-- labels -->
+          <text x="150" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#262626">UI/UX</text>
+          <text x="236" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#262626">平面設計</text>
+          <text x="206" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#262626">網頁前端</text>
+          <text x="94" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#262626">使用者研究</text>
+          <text x="64" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#262626">原型互動</text>
+        </svg>
+      </div>
+
+      <!-- 產業分佈 -->
+      <div class="bg-card rounded-3xl softshadow p-5">
+        <div class="round font-bold text-base mb-0.5 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>產業分佈</div>
+        <p class="font-q text-sub text-[11px] mb-4">依 8 件精選作品領域分佈</p>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 font-q text-xs"><span class="w-20 shrink-0 text-ink">平面/品牌</span><span class="flex-1 h-2.5 bg-cloud/50 rounded-full"><span class="block h-full bg-slate rounded-full" style="width:100%"></span></span><span class="w-3 text-right text-sub font-bold">3</span></div>
+          <div class="flex items-center gap-3 font-q text-xs"><span class="w-20 shrink-0 text-ink">電商/商城</span><span class="flex-1 h-2.5 bg-cloud/50 rounded-full"><span class="block h-full bg-slate rounded-full" style="width:67%"></span></span><span class="w-3 text-right text-sub font-bold">2</span></div>
+          <div class="flex items-center gap-3 font-q text-xs"><span class="w-20 shrink-0 text-ink">醫療系統</span><span class="flex-1 h-2.5 bg-cloud/50 rounded-full"><span class="block h-full bg-slate rounded-full" style="width:33%"></span></span><span class="w-3 text-right text-sub font-bold">1</span></div>
+          <div class="flex items-center gap-3 font-q text-xs"><span class="w-20 shrink-0 text-ink">政府專案</span><span class="flex-1 h-2.5 bg-cloud/50 rounded-full"><span class="block h-full bg-slate rounded-full" style="width:33%"></span></span><span class="w-3 text-right text-sub font-bold">1</span></div>
+          <div class="flex items-center gap-3 font-q text-xs"><span class="w-20 shrink-0 text-ink">UI/系統</span><span class="flex-1 h-2.5 bg-cloud/50 rounded-full"><span class="block h-full bg-slate rounded-full" style="width:33%"></span></span><span class="w-3 text-right text-sub font-bold">1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 時間軸 -->
+    <div class="bg-card rounded-3xl softshadow p-5">
+      <div class="round font-bold text-base mb-5 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>職涯時間軸</div>
+      <div class="relative">
+        <span class="absolute left-[12.5%] right-[12.5%] top-[6px] h-0.5 bg-cloud"></span>
+        <div class="relative flex justify-between">
+          <div class="flex flex-col items-center gap-2 flex-1"><span class="w-3.5 h-3.5 rounded-full bg-slate ring-4 ring-card"></span><span class="round font-bold text-sm">2016</span><span class="font-q text-[10px] text-sub text-center leading-tight">亞家科技<br>設計入行</span></div>
+          <div class="flex flex-col items-center gap-2 flex-1"><span class="w-3.5 h-3.5 rounded-full bg-slate ring-4 ring-card"></span><span class="round font-bold text-sm">2018</span><span class="font-q text-[10px] text-sub text-center leading-tight">葳橋資訊<br>網頁美工</span></div>
+          <div class="flex flex-col items-center gap-2 flex-1"><span class="w-3.5 h-3.5 rounded-full bg-slate ring-4 ring-card"></span><span class="round font-bold text-sm">2024</span><span class="font-q text-[10px] text-sub text-center leading-tight">富博科技<br>UI/UX</span></div>
+          <div class="flex flex-col items-center gap-2 flex-1"><span class="w-3.5 h-3.5 rounded-full bg-ink ring-4 ring-card"></span><span class="round font-bold text-sm">2026</span><span class="font-q text-[10px] text-sub text-center leading-tight">玩藝國際<br>UI/UX 工程師</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="font-q text-sub text-[11px] mt-4">* 技能雷達為自我評估，數值可自行調整。</p>
+  </div>
+</div>
+
 <script>
+function openSnapshot(){document.getElementById('snapshot').classList.remove('hidden');document.body.style.overflow='hidden';}
+function closeSnapshot(){document.getElementById('snapshot').classList.add('hidden');document.body.style.overflow='';}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSnapshot();});
 function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('hidden');}
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);if(t.style.transitionDelay){setTimeout(()=>{t.style.transitionDelay='0s'},1000)}}}),{threshold:.14});
 document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .pop').forEach(el=>io.observe(el));
+
+// 桌機：Experience 對話泡泡 — 滑鼠 hover 跟隨游標、點擊隱藏、鍵盤 Tab 往下展開
+let expKbMode=false;
+addEventListener('keydown',e=>{ if(e.key==='Tab') expKbMode=true; });
+addEventListener('mousedown',()=>{ expKbMode=false; });
+document.querySelectorAll('.exp').forEach(li=>{
+  const toast=li.querySelector('.exp-toast');
+  if(!toast) return;
+  li.addEventListener('mousemove',ev=>{
+    if(li.classList.contains('open')) return;        // 已點開固定展開時不跟隨游標
+    const r=li.getBoundingClientRect();
+    const tw=toast.offsetWidth||320;
+    let left=ev.clientX-r.left+16;                   // 預設在游標右下方
+    if(ev.clientX+16+tw>window.innerWidth) left=ev.clientX-r.left-tw-16; // 靠近右邊界則翻到左側
+    toast.style.left=left+'px';
+    toast.style.top=(ev.clientY-r.top+16)+'px';
+  });
+  li.addEventListener('mouseleave',()=>{ if(!li.classList.contains('open')){ toast.style.left=''; toast.style.top=''; } });
+  li.addEventListener('click',()=>{ // 點擊 → 固定往下展開；再點一次收合；一次只開一個
+    const willOpen=!li.classList.contains('open');
+    document.querySelectorAll('.exp.open').forEach(o=>o.classList.remove('open'));
+    if(willOpen){ li.classList.add('open'); toast.style.left=''; toast.style.top=''; }
+  });
+  li.addEventListener('focus',()=>{ if(expKbMode){ li.classList.add('kb'); toast.style.left=''; toast.style.top=''; } });
+  li.addEventListener('blur',()=>{ li.classList.remove('kb'); });
+});
 </script>
 </body>
 </html>
