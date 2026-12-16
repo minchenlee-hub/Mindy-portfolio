@@ -444,6 +444,9 @@ tailwind.config = {
       <a href="mailto:minchen2100@gmail.com" class="w-11 h-11 bg-card/10 rounded-full grid place-items-center hover:bg-slate transition"><i class="fas fa-envelope"></i></a>
     </div>
     <div class="mt-8 font-q text-cloud/60 text-sm">Kaohsiung, Taiwan · 0972-121-323 · © 2026 Minchen Lee. Designed & Built by Minchen Lee.</div>
+    <div id="visitorCounter" class="mt-3 font-q text-cloud/40 text-xs hidden">
+      <i class="fa-regular fa-eye mr-1.5"></i>累計訪客 <span id="visitorCount">—</span> 次
+    </div>
   </div>
 </footer>
 
@@ -558,6 +561,22 @@ document.querySelectorAll('.exp').forEach(li=>{
   li.addEventListener('focus',()=>{ if(expKbMode){ li.classList.add('kb'); toast.style.left=''; toast.style.top=''; } });
   li.addEventListener('blur',()=>{ li.classList.remove('kb'); });
 });
+</script>
+
+<!-- ===== 訪客計數（Abacus，免費/免註冊；服務異常時自動隱藏） ===== -->
+<script>
+(function(){
+  var NS = 'mindy-portfolio-minchen2100'; // 命名空間（避免與他人計數衝突）
+  var KEY = 'live2026';                     // 本頁計數鍵（上線用，從 0 起算）
+  fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + KEY)
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(d){
+      if(typeof d.value !== 'number') return Promise.reject();
+      document.getElementById('visitorCount').textContent = d.value.toLocaleString('en-US');
+      document.getElementById('visitorCounter').classList.remove('hidden');
+    })
+    .catch(function(){ /* 服務異常：保持隱藏，不影響版面 */ });
+})();
 </script>
 </body>
 </html>
