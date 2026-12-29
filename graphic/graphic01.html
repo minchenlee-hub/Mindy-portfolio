@@ -283,23 +283,21 @@
                 <i class="fas fa-times text-2xl"></i>
             </button>
 
-            <!-- 上一張 -->
-            <button id="modalPrev" onclick="event.stopPropagation(); changeModalImage(-1)" class="hidden absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/10 hover:bg-card/20 text-card grid place-items-center z-50 transition">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-
             <!-- 圖片容器 -->
             <img id="modalImage" src="" alt="Full view" class="max-w-full max-h-[80vh] md:max-h-[85vh] object-contain rounded-xl softshadow animate-zoomIn">
 
-            <!-- 下一張 -->
-            <button id="modalNext" onclick="event.stopPropagation(); changeModalImage(1)" class="hidden absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card/10 hover:bg-card/20 text-card grid place-items-center z-50 transition">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-
-            <!-- 標題說明 -->
-            <div class="mt-6 text-center">
-                <h3 id="modalTitle" class="round text-card text-xl font-bold tracking-wide"></h3>
-                <p id="modalDesc" class="font-q text-cloud/70 text-sm mt-2"></p>
+            <!-- 標題說明（左右切換箭頭放在標題兩側） -->
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <button id="modalPrev" onclick="event.stopPropagation(); changeModalImage(-1)" class="hidden shrink-0 w-10 h-10 rounded-full bg-card/10 hover:bg-card/20 text-card grid place-items-center transition">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="text-center">
+                    <h3 id="modalTitle" class="round text-card text-xl font-bold tracking-wide"></h3>
+                    <p id="modalDesc" class="font-q text-cloud/70 text-sm mt-2"></p>
+                </div>
+                <button id="modalNext" onclick="event.stopPropagation(); changeModalImage(1)" class="hidden shrink-0 w-10 h-10 rounded-full bg-card/10 hover:bg-card/20 text-card grid place-items-center transition">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </div>
