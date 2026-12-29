@@ -47,6 +47,16 @@ tailwind.config = {
   .pop{opacity:0;transform:scale(.82) translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
   .pop.in{opacity:1;transform:none}
   .doodle{position:absolute;color:#262626;opacity:.5}
+  .doodle-fill{right:36%;top:-20px}
+  .doodle-wand{right:2%;top:-6px}
+  .doodle-star{right:8%;top:165px}
+  .doodle-layers{left:20%;top:180px}
+  @media(min-width:768px){
+    .doodle-fill{right:auto;left:62%;top:338px}
+    .doodle-wand{right:auto;left:72%;top:318px}
+    .doodle-star{right:auto;left:80%;top:350px}
+    .doodle-layers{left:68%;top:362px}
+  }
   .pill-hi{background:#E2963C;border-radius:999px;padding:0 .18em;color:#F4F4F1}
   .circ{border:1.5px solid rgba(94,113,147,.4);border-radius:999px}
   .wob{animation:wob 7s ease-in-out infinite}
@@ -87,8 +97,8 @@ tailwind.config = {
   }
   #heroScratchCanvas,#heroScratchCanvasM{touch-action:none}
   #heroBrushCursor,#heroBrushCursorM{opacity:0;transition:opacity .15s ease;will-change:transform}
-  #lightbulbToggle{position:fixed;top:162px;left:52.8%;transform:none;background:none;border:0;padding:0;color:#d9a53d;text-shadow:0 0 10px rgba(217,165,61,.65);opacity:1;z-index:40;transition:color .3s ease,text-shadow .3s ease,opacity .3s ease;animation:bulbPulseLeft 1.8s ease-in-out infinite}
-  @media(min-width:768px){ #lightbulbToggle{ top:213px; left:calc(50% - 320px); transform:translateX(-50%); animation:bulbPulseCenter 1.8s ease-in-out infinite } }
+  #lightbulbToggle{position:absolute;top:50px;left:52%;transform:none;background:none;border:0;padding:0;color:#d9a53d;text-shadow:0 0 10px rgba(217,165,61,.65);opacity:1;z-index:40;transition:color .3s ease,text-shadow .3s ease,opacity .3s ease;animation:bulbPulseLeft 1.8s ease-in-out infinite}
+  @media(min-width:768px){ #lightbulbToggle{ top:-8px; left:38.8%; transform:translateX(-50%); animation:bulbPulseCenter 1.8s ease-in-out infinite } }
   #lightbulbToggle.off{color:#55586b;text-shadow:none;opacity:.5;animation:none}
   #lightbulbToggle.off::after{animation:none;opacity:0}
   #lightbulbToggle::after{content:'';position:absolute;left:50%;top:48%;width:13px;height:13px;transform:translate(-50%,-50%) scale(.6);background:repeating-conic-gradient(rgba(226,180,76,.95) 0deg 4deg,transparent 4deg 22deg);border-radius:50%;opacity:0;pointer-events:none;z-index:-1;animation:bulbRays 1.8s ease-in-out infinite}
@@ -108,8 +118,8 @@ tailwind.config = {
   }
   #lightOverlay{position:fixed;inset:0;background:#05060a;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:9999}
   #lightOverlay.on{opacity:.93;pointer-events:auto}
-  #lightHint{position:fixed;top:162px;left:52.8%;transform:none;z-index:10000;color:#f3d49a;font-family:'Quicksand','Noto Sans TC',sans-serif;font-weight:700;font-size:12px;white-space:nowrap;background:rgba(5,6,10,.9);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s ease .15s;cursor:pointer}
-  @media(min-width:768px){ #lightHint{ top:213px; left:calc(50% - 320px); transform:translateX(-50%) } }
+  #lightHint{position:absolute;top:50px;left:52%;transform:none;z-index:10000;color:#f3d49a;font-family:'Quicksand','Noto Sans TC',sans-serif;font-weight:700;font-size:12px;white-space:nowrap;background:rgba(5,6,10,.9);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s ease .15s;cursor:pointer}
+  @media(min-width:768px){ #lightHint{ top:-8px; left:38.8%; transform:translateX(-50%) } }
   #lightHint.show{opacity:1;pointer-events:auto}
 </style>
 </head>
@@ -156,6 +166,10 @@ tailwind.config = {
       <span id="lightHint" onclick="toggleLights()">請開燈</span>
       <i class="doodle fa-solid fa-tag text-lg" style="left:2%;top:150px"></i>
       <i class="doodle fa-regular fa-pen-to-square text-xl" style="right:18%;top:-12px"></i>
+      <i class="doodle doodle-fill fa-solid fa-palette text-lg"></i>
+      <i class="doodle doodle-wand fa-solid fa-wand-magic-sparkles text-lg"></i>
+      <i class="doodle doodle-star fa-solid fa-star text-base"></i>
+      <i class="doodle doodle-layers fa-solid fa-layer-group text-lg"></i>
 
       <span class="font-hand text-slate text-3xl md:text-4xl relative z-10">Creative Visual</span>
       <h1 class="round font-extrabold leading-snug mt-2 relative z-10 text-3xl md:text-4xl max-w-lg pr-32 md:pr-0">
