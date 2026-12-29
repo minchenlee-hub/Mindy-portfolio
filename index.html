@@ -47,7 +47,7 @@ tailwind.config = {
   .pop{opacity:0;transform:scale(.82) translateY(14px);transition:opacity .5s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
   .pop.in{opacity:1;transform:none}
   .doodle{position:absolute;color:#262626;opacity:.5}
-  .pill-hi{background:#5E7193;border-radius:999px;padding:0 .18em;color:#F4F4F1}
+  .pill-hi{background:#E2963C;border-radius:999px;padding:0 .18em;color:#F4F4F1}
   .circ{border:1.5px solid rgba(94,113,147,.4);border-radius:999px}
   .wob{animation:wob 7s ease-in-out infinite}
   @keyframes wob{50%{transform:translateY(-8px) rotate(-2deg)}}
@@ -80,6 +80,33 @@ tailwind.config = {
   .hatch-shadow{position:absolute;inset:0;border-radius:1.8rem;background-image:repeating-linear-gradient(135deg,transparent,transparent 3px,rgba(71,88,122,.55) 3px,rgba(71,88,122,.55) 5px);transform:translate(0,0);transition:transform .25s ease}
   .hatch-wrap:hover .hatch-shadow{transform:translate(7px,7px)}
   .hatch-shadow.hatch-static{transform:translate(7px,7px)}
+  @media(max-width:767px){
+    .exp-toast{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .25s ease}
+    .exp.open .exp-toast{max-height:400px;opacity:1}
+    .hatch-wrap .hatch-shadow{transform:translate(7px,7px)}
+  }
+  #heroScratchCanvas,#heroScratchCanvasM{touch-action:none}
+  #heroBrushCursor,#heroBrushCursorM{opacity:0;transition:opacity .15s ease;will-change:transform}
+  #lightbulbToggle{position:fixed;top:118px;left:47.4%;transform:translateX(-50%);background:none;border:0;padding:0;color:#d9a53d;text-shadow:0 0 10px rgba(217,165,61,.65);opacity:1;z-index:40;transition:color .3s ease,text-shadow .3s ease,opacity .3s ease;animation:bulbPulse 1.8s ease-in-out infinite}
+  @media(min-width:768px){ #lightbulbToggle{ top:213px; left:calc(50% - 320px) } }
+  #lightbulbToggle.off{color:#55586b;text-shadow:none;opacity:.5;animation:none}
+  #lightbulbToggle.off::after{animation:none;opacity:0}
+  #lightbulbToggle::after{content:'';position:absolute;left:50%;top:48%;width:13px;height:13px;transform:translate(-50%,-50%) scale(.6);background:repeating-conic-gradient(rgba(226,180,76,.95) 0deg 4deg,transparent 4deg 22deg);border-radius:50%;opacity:0;pointer-events:none;z-index:-1;animation:bulbRays 1.8s ease-in-out infinite}
+  @keyframes bulbPulse{
+    0%,100%{text-shadow:0 0 8px rgba(217,165,61,.6),0 0 16px rgba(217,165,61,.3);transform:translateX(-50%) scale(1)}
+    50%{text-shadow:0 0 22px rgba(217,165,61,1),0 0 38px rgba(217,165,61,.6);transform:translateX(-50%) scale(1.14)}
+  }
+  @keyframes bulbRays{
+    0%{transform:translate(-50%,-50%) scale(.5) rotate(0deg);opacity:0}
+    30%{opacity:.85}
+    70%{opacity:.2}
+    100%{transform:translate(-50%,-50%) scale(2.6) rotate(25deg);opacity:0}
+  }
+  #lightOverlay{position:fixed;inset:0;background:#05060a;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:9999}
+  #lightOverlay.on{opacity:.93;pointer-events:auto}
+  #lightHint{position:fixed;top:118px;left:47.4%;transform:translateX(-50%);z-index:10000;color:#f3d49a;font-family:'Quicksand','Noto Sans TC',sans-serif;font-weight:700;font-size:12px;white-space:nowrap;background:rgba(5,6,10,.9);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s ease .15s;cursor:pointer}
+  @media(min-width:768px){ #lightHint{ top:213px; left:calc(50% - 320px) } }
+  #lightHint.show{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-slate selection:text-paper overflow-x-hidden">
@@ -113,7 +140,7 @@ tailwind.config = {
 </nav>
 
 <!-- ===== HERO ===== -->
-<header class="relative pt-20 md:pt-32 pb-10 md:pb-16 px-6 overflow-hidden">
+<header class="relative pt-28 md:pt-32 pb-10 md:pb-16 px-6 overflow-hidden">
   <div class="outline-num absolute -left-2 top-56 text-[12rem] md:text-[20rem] select-none pointer-events-none">01</div>
   <div class="vtext absolute right-4 top-28 text-[11px] font-q font-semibold tracking-widest text-slate hidden md:block">MINDY &nbsp;©&nbsp; 2026</div>
 
@@ -121,7 +148,8 @@ tailwind.config = {
     <div class="md:col-span-7 relative">
       <i class="doodle fa-solid fa-gear text-2xl" style="left:6%;top:-10px"></i>
       <i class="doodle fa-solid fa-camera text-xl" style="left:46%;top:-24px"></i>
-      <i class="doodle fa-solid fa-lightbulb text-xl" style="right:8%;top:40px"></i>
+      <button type="button" id="lightbulbToggle" onclick="toggleLights()" aria-label="開關燈泡" aria-pressed="false" class="fa-solid fa-lightbulb text-xl cursor-pointer"></button>
+      <span id="lightHint" onclick="toggleLights()">請開燈</span>
       <i class="doodle fa-solid fa-tag text-lg" style="left:2%;top:150px"></i>
       <i class="doodle fa-regular fa-pen-to-square text-xl" style="right:18%;top:-12px"></i>
 
@@ -130,34 +158,37 @@ tailwind.config = {
         <span class="text-slate align-top">“</span>專注於創造<span class="pill-hi whitespace-nowrap">有溫度</span>的設計及數位體驗<span class="text-slate">。</span>
       </h1>
 
-      <!-- 手機版主視覺：縮小放在標題右方 -->
-      <div class="md:hidden absolute top-28 right-0 w-28 z-0">
-        <picture><source srcset="images/hero-visual.webp" type="image/webp"><img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="w-full rounded-2xl softshadow object-cover"></picture>
-        <div class="absolute -bottom-2 -left-2 bg-ink text-card font-q font-bold text-[9px] px-2.5 py-1 rounded-full">10+ 年</div>
-      </div>
-
-      <div class="mt-8 flex items-center gap-3 relative z-10">
-        <span class="w-11 h-11 circ grid place-items-center text-slate"><i class="fas fa-arrow-right"></i></span>
-        <div>
+      <div class="md:flex md:items-center md:gap-4 relative mt-8">
+        <div class="md:flex-1 md:min-w-0 pr-28 md:pr-0 relative z-10">
           <div class="round text-xl font-bold leading-none">李旻眞 · Minchen Lee</div>
           <div class="font-q text-sub text-sm mt-1">UI / UX ＆ Graphic Designer</div>
           <div class="font-q text-slate text-xs mt-1">複雜Saas系統設計 · 介面設計 · 品牌識別</div>
         </div>
+
+        <!-- 手機版主視覺：放大，可以蓋到姓名文字沒關係 -->
+        <div class="md:hidden absolute -top-5 right-0 w-36 z-20" id="heroVisualWrapM">
+          <picture><source srcset="images/hero-visual.webp" type="image/webp"><img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="w-full rounded-[1.8rem] softshadow object-cover"></picture>
+          <div class="absolute -bottom-2 -left-2 z-20 bg-ink text-card font-q font-bold text-[9px] px-2.5 py-1 rounded-full">10+ 年</div>
+          <canvas id="heroScratchCanvasM" class="absolute inset-0 w-full h-full rounded-[1.8rem] z-10"></canvas>
+          <img src="images/brush.svg" id="heroBrushCursorM" alt="" class="absolute top-0 left-0 w-8 z-30 pointer-events-none select-none">
+        </div>
       </div>
 
-      <p class="font-hand text-sub text-2xl mt-6 relative z-10">Selected best works until 2026</p>
+      <p class="font-hand text-sub text-2xl mt-24 md:mt-6 relative z-10">Selected best works until 2026</p>
 
-      <div class="mt-6 flex flex-wrap gap-3 relative z-10">
-        <a href="#work" class="round font-bold inline-flex items-center gap-2 bg-ink text-card px-6 py-3 rounded-full softshadow hover:bg-slate transition hover:-translate-y-0.5">查看作品 <i class="fas fa-arrow-right text-sm"></i></a>
-        <a href="file/李旻眞_履歷.pdf" download="李旻眞_履歷.pdf" class="round font-bold inline-flex items-center gap-2 bg-card text-ink px-6 py-3 rounded-full softshadow hover:bg-cloud/60 transition"><i class="fas fa-download text-sm text-slate"></i> 下載履歷</a>
+      <div class="mt-6 flex flex-row flex-wrap gap-3 relative z-10">
+        <a href="#work" class="round font-bold inline-flex items-center justify-center gap-2 bg-ink text-card px-6 py-3 rounded-2xl md:rounded-full softshadow hover:bg-slate transition hover:-translate-y-0.5 flex-1 md:flex-initial">查看作品 <i class="fas fa-arrow-right text-sm"></i></a>
+        <a href="file/李旻眞_履歷.pdf" download="李旻眞_履歷.pdf" class="round font-bold inline-flex items-center justify-center gap-2 bg-card text-ink px-6 py-3 rounded-2xl md:rounded-full softshadow hover:bg-cloud/60 transition flex-1 md:flex-initial"><i class="fas fa-download text-sm text-slate"></i> 下載履歷</a>
       </div>
     </div>
 
     <div class="hidden md:flex md:col-span-5 relative justify-center">
       <div class="circ absolute -left-6 top-6 w-40 h-40 md:w-56 md:h-56 hidden md:block"></div>
-      <div class="relative w-64 md:w-full max-w-sm">
+      <div class="relative w-64 md:w-full max-w-sm" id="heroVisualWrap">
         <picture><source srcset="images/hero-visual.webp" type="image/webp"><img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="sway w-full rounded-[2.5rem] softshadow object-cover"></picture>
-        <div class="absolute -bottom-3 -left-3 bg-ink text-card font-q font-bold text-xs px-4 py-2 rounded-full">10+ 年經驗</div>
+        <div class="absolute -bottom-3 -left-3 z-20 bg-ink text-card font-q font-bold text-xs px-4 py-2 rounded-full">10+ 年經驗</div>
+        <canvas id="heroScratchCanvas" class="absolute inset-0 w-full h-full rounded-[2.5rem] z-10"></canvas>
+        <img src="images/brush.svg" id="heroBrushCursor" alt="" class="absolute top-0 left-0 w-12 md:w-14 z-30 pointer-events-none select-none">
       </div>
     </div>
   </div>
@@ -193,13 +224,15 @@ tailwind.config = {
         <div class="clear-both grid sm:grid-cols-2 gap-10 pt-6">
           <div class="reveal-left">
             <div class="round font-bold text-lg mb-3 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Education</div>
-            <div class="mb-3">
-              <div class="font-q font-bold text-sm">視覺傳達設計（碩士） <span class="text-slate font-normal">· 在學中</span></div>
-              <div class="font-q text-sub text-xs">高雄師範大學 · 2026 – 迄今</div>
-            </div>
-            <div class="mb-6">
-              <div class="font-q font-bold text-sm">工業設計學系</div>
-              <div class="font-q text-sub text-xs">大同大學 · 2012.09 – 2016.06</div>
+            <div class="grid grid-cols-2 gap-3 sm:block sm:gap-0 mb-6 sm:mb-0">
+              <div class="bg-card rounded-2xl p-3 softshadow sm:bg-transparent sm:rounded-none sm:p-0 sm:shadow-none sm:mb-3">
+                <div class="font-q font-bold text-sm">視覺傳達設計（碩士） <span class="text-slate font-normal">· 在學中</span></div>
+                <div class="font-q text-sub text-xs">高雄師範大學 · 2026 – 迄今</div>
+              </div>
+              <div class="bg-card rounded-2xl p-3 softshadow sm:bg-transparent sm:rounded-none sm:p-0 sm:shadow-none sm:mb-6">
+                <div class="font-q font-bold text-sm">工業設計學系</div>
+                <div class="font-q text-sub text-xs">大同大學 · 2012.09 – 2016.06</div>
+              </div>
             </div>
             <div class="flex items-center justify-between gap-3 mb-3">
               <div class="round font-bold text-lg inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Experience</div>
@@ -323,10 +356,10 @@ tailwind.config = {
       <span class="font-hand text-slate text-3xl">what I can do</span>
       <h2 class="round font-extrabold text-4xl md:text-5xl">我會什麼<span class="text-slate">.</span></h2>
     </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10 sticky top-20 md:static z-0">
       <div class="pop hatch-wrap relative" style="transition-delay:0s">
         <div class="hatch-shadow"></div>
-        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+        <div class="relative h-full bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
           <img src="images/icon-pen-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
           <div class="round font-bold text-lg">UI / UX 設計</div>
           <p class="font-q text-card/80 text-sm mt-1">Web、SaaS 與系統平台介面設計、使用者流程與 IA 規劃。</p>
@@ -334,7 +367,7 @@ tailwind.config = {
       </div>
       <div class="pop hatch-wrap relative" style="transition-delay:.09s">
         <div class="hatch-shadow"></div>
-        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+        <div class="relative h-full bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
           <img src="images/icon-palette-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
           <div class="round font-bold text-lg">平面設計</div>
           <p class="font-q text-card/80 text-sm mt-1">品牌識別、包裝、海報與插畫，Photoshop／Illustrator。</p>
@@ -342,7 +375,7 @@ tailwind.config = {
       </div>
       <div class="pop hatch-wrap relative" style="transition-delay:.18s">
         <div class="hatch-shadow"></div>
-        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+        <div class="relative h-full bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
           <img src="images/icon-bounding-box-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
           <div class="round font-bold text-lg">原型 / Prototype</div>
           <p class="font-q text-card/80 text-sm mt-1">以 Figma 與 AI 工具快速完成 Wireframe、Mockup、互動原型。</p>
@@ -350,15 +383,16 @@ tailwind.config = {
       </div>
       <div class="pop hatch-wrap relative" style="transition-delay:.27s">
         <div class="hatch-shadow"></div>
-        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+        <div class="relative h-full bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
           <img src="images/icon-film-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
           <div class="round font-bold text-lg">影片 / 剪輯</div>
           <p class="font-q text-card/80 text-sm mt-1">產品說明影片製作與基礎剪輯，讓介面故事更完整。</p>
         </div>
       </div>
     </div>
+    <div class="h-56 md:hidden"></div>
     <!-- checklist -->
-    <div class="relative">
+    <div class="relative z-10">
       <div class="hatch-shadow hatch-static" style="border-radius:2rem"></div>
       <div class="relative bg-card rounded-[2rem] softshadow p-8 md:p-10">
         <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 font-q text-[15px]">
@@ -586,8 +620,170 @@ function openSnapshot(){document.getElementById('snapshot').classList.remove('hi
 function closeSnapshot(){document.getElementById('snapshot').classList.add('hidden');document.body.style.overflow='';}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSnapshot();});
 function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('hidden');}
+function toggleLights(){
+  const overlay=document.getElementById('lightOverlay');
+  const bulb=document.getElementById('lightbulbToggle');
+  const hint=document.getElementById('lightHint');
+  const isOn=overlay.classList.toggle('on');
+  bulb.classList.toggle('off',isOn);
+  hint.classList.toggle('show',isOn);
+  bulb.setAttribute('aria-pressed',isOn?'true':'false');
+}
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');io.unobserve(t);if(t.style.transitionDelay){setTimeout(()=>{t.style.transitionDelay='0s'},1000)}}}),{threshold:.14});
 document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .pop').forEach(el=>io.observe(el));
+
+// 首頁主視覺：用游標／手指拿筆把色塊塗開，露出底下插畫（桌機、手機版各跑一份）
+function initHeroScratch(wrapId,canvasId,cursorId,radius){
+  radius=radius||40;
+  const wrap=document.getElementById(wrapId);
+  const canvas=document.getElementById(canvasId);
+  const cursorImg=document.getElementById(cursorId);
+  if(!wrap||!canvas||!cursorImg) return;
+  const ctx=canvas.getContext('2d');
+  let last=null;
+
+  function roundRectPath(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function paintBlock(){
+    const rect=canvas.getBoundingClientRect();
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=rect.width*dpr;
+    canvas.height=rect.height*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.globalCompositeOperation='source-over';
+    roundRectPath(0,0,rect.width,rect.height,radius);
+    ctx.save();
+    ctx.clip();
+    const grad=ctx.createLinearGradient(0,0,0,rect.height);
+    grad.addColorStop(0,'#93A2BE');
+    grad.addColorStop(1,'#5E7193');
+    ctx.fillStyle=grad;
+    ctx.fillRect(0,0,rect.width,rect.height);
+    ctx.restore();
+  }
+  // 毛筆筆觸：沿線條法線方向疊加多道隨機粗細／透明度／彎曲的筆刷，製造參差不規則的毛筆邊緣
+  function brushStroke(x0,y0,x1,y1,speed){
+    const dx=x1-x0,dy=y1-y0;
+    const dist=Math.hypot(dx,dy)||1;
+    const nx=-dy/dist,ny=dx/dist;
+    const baseWidth=Math.max(26,Math.min(92,96-(speed!==undefined?speed:dist)*0.9));
+    const midX=(x0+x1)/2+nx*(Math.random()-0.5)*dist*0.22;
+    const midY=(y0+y1)/2+ny*(Math.random()-0.5)*dist*0.22;
+    ctx.globalCompositeOperation='destination-out';
+    ctx.lineCap='round';
+    ctx.lineJoin='round';
+    const bristles=7;
+    for(let i=0;i<bristles;i++){
+      const off=(i-(bristles-1)/2)*(baseWidth/bristles)*0.9;
+      const jitter=(Math.random()-0.5)*7;
+      ctx.globalAlpha=0.42+Math.random()*0.45;
+      ctx.lineWidth=Math.max(2,(baseWidth/bristles)*1.8*(0.5+Math.random()*0.7));
+      ctx.beginPath();
+      ctx.moveTo(x0+nx*(off+jitter),y0+ny*(off+jitter));
+      ctx.quadraticCurveTo(midX+nx*(off+jitter*1.4),midY+ny*(off+jitter*1.4),x1+nx*(off-jitter),y1+ny*(off-jitter));
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  // 臉部一帶（約卡片面積 30%，斜向、不規則）的筆觸路徑
+  function faceHintSegments(){
+    const rect=canvas.getBoundingClientRect();
+    const w=rect.width,h=rect.height;
+    const cx=w*0.52,cy=h*0.27;
+    const angle=-30*Math.PI/180;
+    const dirX=Math.cos(angle),dirY=Math.sin(angle);
+    const nx=-dirY,ny=dirX;
+    const length=w*0.72;
+    const passes=6;
+    const segs=[];
+    for(let i=0;i<passes;i++){
+      const t=(i-(passes-1)/2)/(passes-1)*0.85;
+      const offset=t*h*0.5;
+      const jitter=(Math.random()-0.5)*h*0.03;
+      const lenJitter=(Math.random()-0.5)*w*0.1;
+      let sx=cx-dirX*(length/2+lenJitter)+nx*(offset+jitter);
+      let sy=cy-dirY*(length/2+lenJitter)+ny*(offset+jitter);
+      let ex=cx+dirX*(length/2-lenJitter)+nx*(offset-jitter);
+      let ey=cy+dirY*(length/2-lenJitter)+ny*(offset-jitter);
+      if(i%2===1){ const tx=sx,ty=sy; sx=ex;sy=ey;ex=tx;ey=ty; } // 交替方向，來回像真的在刷
+      segs.push([sx,sy,ex,ey,16+Math.random()*26]);
+    }
+    return segs;
+  }
+
+  // 預設先刷開臉部一帶，露出插畫當作提示（直接畫好，不帶動畫，用於 resize 等情境）
+  function revealFaceHint(){
+    faceHintSegments().forEach(([sx,sy,ex,ey,speed])=>brushStroke(sx,sy,ex,ey,speed));
+  }
+
+  // 筆刷旋轉飛入、來回刷過畫面，展示把色塊畫開的過程
+  function flyIntro(){
+    const segs=faceHintSegments();
+    const first=segs[0];
+    const w=cursorImg.offsetWidth,h=cursorImg.offsetHeight;
+    function placeAt(x,y,rot){ cursorImg.style.transform=`translate(${x-w*0.88}px,${y-h*0.12}px) rotate(${rot}deg)`; }
+    cursorImg.style.transition='none';
+    placeAt(first[0]-260,first[1]+260,-400);
+    cursorImg.style.opacity='1';
+    requestAnimationFrame(()=>{
+      cursorImg.style.transition='transform .6s cubic-bezier(.22,.85,.3,1)';
+      placeAt(first[0],first[1],-18);
+    });
+    let i=0;
+    function nextSeg(){
+      if(i>=segs.length){
+        setTimeout(()=>{ cursorImg.style.opacity='0'; cursorImg.style.transition=''; },350);
+        return;
+      }
+      const [sx,sy,ex,ey,speed]=segs[i];
+      const dur=240;
+      cursorImg.style.transition=`transform ${dur}ms linear`;
+      placeAt(ex,ey,-18);
+      brushStroke(sx,sy,ex,ey,speed);
+      i++;
+      setTimeout(nextSeg,dur+50);
+    }
+    setTimeout(nextSeg,650);
+  }
+  paintBlock();
+  flyIntro();
+  addEventListener('resize',()=>{ paintBlock(); revealFaceHint(); last=null; });
+
+  function getPos(e){
+    const r=canvas.getBoundingClientRect();
+    return {x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+
+  canvas.addEventListener('pointerenter',()=>{
+    wrap.style.cursor='none';
+    cursorImg.style.opacity='1';
+    last=null;
+  });
+  canvas.addEventListener('pointerleave',()=>{
+    wrap.style.cursor='';
+    cursorImg.style.opacity='0';
+    last=null;
+  });
+  canvas.addEventListener('pointermove',e=>{
+    const p=getPos(e);
+    const speed=last?Math.hypot(p.x-last.x,p.y-last.y):30;
+    brushStroke(last?last.x:p.x,last?last.y:p.y,p.x,p.y,speed);
+    last=p;
+    const w=cursorImg.offsetWidth,h=cursorImg.offsetHeight;
+    cursorImg.style.transform=`translate(${p.x-w*0.88}px,${p.y-h*0.12}px) rotate(-18deg)`;
+  });
+}
+initHeroScratch('heroVisualWrap','heroScratchCanvas','heroBrushCursor',40);
+initHeroScratch('heroVisualWrapM','heroScratchCanvasM','heroBrushCursorM',22);
 
 // 桌機：Experience 對話泡泡 — 滑鼠 hover 跟隨游標、點擊隱藏、鍵盤 Tab 往下展開
 let expKbMode=false;
@@ -614,6 +810,20 @@ document.querySelectorAll('.exp').forEach(li=>{
   li.addEventListener('focus',()=>{ if(expKbMode){ li.classList.add('kb'); toast.style.left=''; toast.style.top=''; } });
   li.addEventListener('blur',()=>{ li.classList.remove('kb'); });
 });
+
+// 手機：Experience 依捲動位置自動展開目前捲到的項目，一次只開一個
+if(matchMedia('(max-width:767px)').matches){
+  const expMobileItems=document.querySelectorAll('.exp');
+  const expMobileIO=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        document.querySelectorAll('.exp.open').forEach(o=>o.classList.remove('open'));
+        entry.target.classList.add('open');
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px',threshold:0});
+  expMobileItems.forEach(li=>expMobileIO.observe(li));
+}
 </script>
 
 <!-- ===== 訪客計數（Abacus，免費/免註冊；服務異常時自動隱藏） ===== -->
@@ -631,5 +841,7 @@ document.querySelectorAll('.exp').forEach(li=>{
     .catch(function(){ /* 服務異常：保持隱藏，不影響版面 */ });
 })();
 </script>
+
+<div id="lightOverlay" onclick="toggleLights()"></div>
 </body>
 </html>
