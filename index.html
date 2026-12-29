@@ -87,12 +87,16 @@ tailwind.config = {
   }
   #heroScratchCanvas,#heroScratchCanvasM{touch-action:none}
   #heroBrushCursor,#heroBrushCursorM{opacity:0;transition:opacity .15s ease;will-change:transform}
-  #lightbulbToggle{position:fixed;top:118px;left:47.4%;transform:translateX(-50%);background:none;border:0;padding:0;color:#d9a53d;text-shadow:0 0 10px rgba(217,165,61,.65);opacity:1;z-index:40;transition:color .3s ease,text-shadow .3s ease,opacity .3s ease;animation:bulbPulse 1.8s ease-in-out infinite}
-  @media(min-width:768px){ #lightbulbToggle{ top:213px; left:calc(50% - 320px) } }
+  #lightbulbToggle{position:fixed;top:162px;left:52.8%;transform:none;background:none;border:0;padding:0;color:#d9a53d;text-shadow:0 0 10px rgba(217,165,61,.65);opacity:1;z-index:40;transition:color .3s ease,text-shadow .3s ease,opacity .3s ease;animation:bulbPulseLeft 1.8s ease-in-out infinite}
+  @media(min-width:768px){ #lightbulbToggle{ top:213px; left:calc(50% - 320px); transform:translateX(-50%); animation:bulbPulseCenter 1.8s ease-in-out infinite } }
   #lightbulbToggle.off{color:#55586b;text-shadow:none;opacity:.5;animation:none}
   #lightbulbToggle.off::after{animation:none;opacity:0}
   #lightbulbToggle::after{content:'';position:absolute;left:50%;top:48%;width:13px;height:13px;transform:translate(-50%,-50%) scale(.6);background:repeating-conic-gradient(rgba(226,180,76,.95) 0deg 4deg,transparent 4deg 22deg);border-radius:50%;opacity:0;pointer-events:none;z-index:-1;animation:bulbRays 1.8s ease-in-out infinite}
-  @keyframes bulbPulse{
+  @keyframes bulbPulseLeft{
+    0%,100%{text-shadow:0 0 8px rgba(217,165,61,.6),0 0 16px rgba(217,165,61,.3);transform:scale(1)}
+    50%{text-shadow:0 0 22px rgba(217,165,61,1),0 0 38px rgba(217,165,61,.6);transform:scale(1.14)}
+  }
+  @keyframes bulbPulseCenter{
     0%,100%{text-shadow:0 0 8px rgba(217,165,61,.6),0 0 16px rgba(217,165,61,.3);transform:translateX(-50%) scale(1)}
     50%{text-shadow:0 0 22px rgba(217,165,61,1),0 0 38px rgba(217,165,61,.6);transform:translateX(-50%) scale(1.14)}
   }
@@ -104,8 +108,8 @@ tailwind.config = {
   }
   #lightOverlay{position:fixed;inset:0;background:#05060a;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:9999}
   #lightOverlay.on{opacity:.93;pointer-events:auto}
-  #lightHint{position:fixed;top:118px;left:47.4%;transform:translateX(-50%);z-index:10000;color:#f3d49a;font-family:'Quicksand','Noto Sans TC',sans-serif;font-weight:700;font-size:12px;white-space:nowrap;background:rgba(5,6,10,.9);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s ease .15s;cursor:pointer}
-  @media(min-width:768px){ #lightHint{ top:213px; left:calc(50% - 320px) } }
+  #lightHint{position:fixed;top:162px;left:52.8%;transform:none;z-index:10000;color:#f3d49a;font-family:'Quicksand','Noto Sans TC',sans-serif;font-weight:700;font-size:12px;white-space:nowrap;background:rgba(5,6,10,.9);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s ease .15s;cursor:pointer}
+  @media(min-width:768px){ #lightHint{ top:213px; left:calc(50% - 320px); transform:translateX(-50%) } }
   #lightHint.show{opacity:1;pointer-events:auto}
 </style>
 </head>
