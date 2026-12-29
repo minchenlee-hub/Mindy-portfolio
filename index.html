@@ -77,6 +77,9 @@ tailwind.config = {
     outline-offset: 2px;
     border-radius: 4px;
   }
+  .hatch-shadow{position:absolute;inset:0;border-radius:1.8rem;background-image:repeating-linear-gradient(135deg,transparent,transparent 3px,rgba(71,88,122,.55) 3px,rgba(71,88,122,.55) 5px);transform:translate(0,0);transition:transform .25s ease}
+  .hatch-wrap:hover .hatch-shadow{transform:translate(7px,7px)}
+  .hatch-shadow.hatch-static{transform:translate(7px,7px)}
 </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-slate selection:text-paper overflow-x-hidden">
@@ -321,38 +324,53 @@ tailwind.config = {
       <h2 class="round font-extrabold text-4xl md:text-5xl">我會什麼<span class="text-slate">.</span></h2>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-      <div class="pop bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition" style="transition-delay:0s">
-        <div class="w-14 h-14 rounded-2xl bg-card/15 grid place-items-center text-2xl mb-4"><i class="fas fa-pen-nib"></i></div>
-        <div class="round font-bold text-lg">UI / UX 設計</div>
-        <p class="font-q text-card/80 text-sm mt-1">Web、SaaS 與系統平台介面設計、使用者流程與 IA 規劃。</p>
+      <div class="pop hatch-wrap relative" style="transition-delay:0s">
+        <div class="hatch-shadow"></div>
+        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+          <img src="images/icon-pen-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
+          <div class="round font-bold text-lg">UI / UX 設計</div>
+          <p class="font-q text-card/80 text-sm mt-1">Web、SaaS 與系統平台介面設計、使用者流程與 IA 規劃。</p>
+        </div>
       </div>
-      <div class="pop bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition" style="transition-delay:.09s">
-        <div class="w-14 h-14 rounded-2xl bg-card/15 grid place-items-center text-2xl mb-4"><i class="fas fa-palette"></i></div>
-        <div class="round font-bold text-lg">平面設計</div>
-        <p class="font-q text-card/80 text-sm mt-1">品牌識別、包裝、海報與插畫，Photoshop／Illustrator。</p>
+      <div class="pop hatch-wrap relative" style="transition-delay:.09s">
+        <div class="hatch-shadow"></div>
+        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+          <img src="images/icon-palette-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
+          <div class="round font-bold text-lg">平面設計</div>
+          <p class="font-q text-card/80 text-sm mt-1">品牌識別、包裝、海報與插畫，Photoshop／Illustrator。</p>
+        </div>
       </div>
-      <div class="pop bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition" style="transition-delay:.18s">
-        <div class="w-14 h-14 rounded-2xl bg-card/15 grid place-items-center text-2xl mb-4"><i class="fas fa-vector-square"></i></div>
-        <div class="round font-bold text-lg">原型 / Prototype</div>
-        <p class="font-q text-card/80 text-sm mt-1">以 Figma 與 AI 工具快速完成 Wireframe、Mockup、互動原型。</p>
+      <div class="pop hatch-wrap relative" style="transition-delay:.18s">
+        <div class="hatch-shadow"></div>
+        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+          <img src="images/icon-bounding-box-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
+          <div class="round font-bold text-lg">原型 / Prototype</div>
+          <p class="font-q text-card/80 text-sm mt-1">以 Figma 與 AI 工具快速完成 Wireframe、Mockup、互動原型。</p>
+        </div>
       </div>
-      <div class="pop bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition" style="transition-delay:.27s">
-        <div class="w-14 h-14 rounded-2xl bg-card/15 grid place-items-center text-2xl mb-4"><i class="fas fa-film"></i></div>
-        <div class="round font-bold text-lg">影片 / 剪輯</div>
-        <p class="font-q text-card/80 text-sm mt-1">產品說明影片製作與基礎剪輯，讓介面故事更完整。</p>
+      <div class="pop hatch-wrap relative" style="transition-delay:.27s">
+        <div class="hatch-shadow"></div>
+        <div class="relative bg-gradient-to-b from-slateLt to-slate rounded-[1.8rem] p-6 text-card softshadow hover:-translate-y-1.5 transition">
+          <img src="images/icon-film-white.svg" alt="" class="w-14 h-14 rounded-2xl mb-4" loading="lazy">
+          <div class="round font-bold text-lg">影片 / 剪輯</div>
+          <p class="font-q text-card/80 text-sm mt-1">產品說明影片製作與基礎剪輯，讓介面故事更完整。</p>
+        </div>
       </div>
     </div>
     <!-- checklist -->
-    <div class="bg-card rounded-[2rem] softshadow p-8 md:p-10">
-      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 font-q text-[15px]">
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備多年 UI/UX 設計經驗（Web 或系統平台）</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>有 Web 和 SaaS 系統設計經驗</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>使用 Figma 及 Claude 相關工具快速完成 Wireframe、Mockup、Prototype</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備資訊架構（IA）與使用者流程設計能力</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>良好溝通能力，積極主動與工程團隊合作提出方案</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>參與系統功能規劃設計</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備產品說明介紹影片製作和基礎剪輯能力</span></div>
-        <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備基本網頁樣式概念（HTML / CSS）</span></div>
+    <div class="relative">
+      <div class="hatch-shadow hatch-static" style="border-radius:2rem"></div>
+      <div class="relative bg-card rounded-[2rem] softshadow p-8 md:p-10">
+        <div class="grid sm:grid-cols-2 gap-x-8 gap-y-4 font-q text-[15px]">
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備多年 UI/UX 設計經驗（Web 或系統平台）</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>有 Web 和 SaaS 系統設計經驗</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>使用 Figma 及 Claude 相關工具快速完成 Wireframe、Mockup、Prototype</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備資訊架構（IA）與使用者流程設計能力</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>良好溝通能力，積極主動與工程團隊合作提出方案</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>參與系統功能規劃設計</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備產品說明介紹影片製作和基礎剪輯能力</span></div>
+          <div class="flex items-start gap-3"><i class="fas fa-circle-check text-slate mt-1"></i><span>具備基本網頁樣式概念（HTML / CSS）</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -442,11 +460,11 @@ tailwind.config = {
         </div>
       </a>
       <a href="graphic/graphic02.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-60 overflow-hidden"><picture><source srcset="images/g2.webp" type="image/webp"><img src="images/g2.png" alt="包裝/海報設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
+        <div class="h-60 overflow-hidden"><picture><source srcset="images/g2.webp" type="image/webp"><img src="images/g2.png" alt="包裝/海報/圖卡設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <span class="font-q text-xs font-bold text-slate tracking-wider uppercase">Packaging ＋ Poster</span>
           <div class="flex items-center justify-between gap-2 mt-0.5">
-            <h3 class="round text-xl font-bold group-hover:text-slate transition">包裝/海報設計</h3>
+            <h3 class="round text-xl font-bold group-hover:text-slate transition">包裝/海報/圖卡設計</h3>
             <span class="w-9 h-9 rounded-full bg-slate/10 text-slate grid place-items-center shrink-0 group-hover:bg-slate group-hover:text-card transition"><i class="fas fa-arrow-right text-sm group-hover:-rotate-45 transition"></i></span>
           </div>
         </div>
