@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>李旻眞｜Minchen Lee · UI/UX ＆ Graphic Designer</title>
+<meta name="description" content="李旻眞 Minchen Lee，擁有10年經驗的 UI/UX ＆ Graphic Designer，專注於創造有溫度的設計及數位體驗，作品涵蓋醫療系統、SaaS 平台、電商與品牌識別設計。">
+<meta property="og:title" content="李旻眞｜Minchen Lee · UI/UX ＆ Graphic Designer">
+<meta property="og:description" content="李旻眞 Minchen Lee，擁有10年經驗的 UI/UX ＆ Graphic Designer，專注於創造有溫度的設計及數位體驗，作品涵蓋醫療系統、SaaS 平台、電商與品牌識別設計。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://minchenlee-hub.github.io/Mindy-portfolio/images/hero-visual.jpg">
+<meta property="og:url" content="https://minchenlee-hub.github.io/Mindy-portfolio/index.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/myicon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -56,6 +63,20 @@ tailwind.config = {
   }
   #snapshot:not(.hidden) .snap-panel{animation:snapIn .35s cubic-bezier(.16,.84,.44,1)}
   @keyframes snapIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  p{text-wrap:pretty}
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #5E7193;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 </style>
 </head>
 <body class="font-sans text-ink antialiased selection:bg-slate selection:text-paper overflow-x-hidden">
@@ -65,7 +86,7 @@ tailwind.config = {
   <div class="max-w-6xl mx-auto bg-card/85 backdrop-blur softshadow rounded-full h-14 flex items-center justify-between px-5">
     <div class="flex items-center gap-2.5">
       <a href="#" class="round text-xl font-extrabold flex items-center gap-2">
-        <img src="images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover">Minchen
+        <picture><source srcset="images/avatar.webp" type="image/webp"><img src="images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover"></picture>Minchen
       </a>
       <button type="button" onclick="openSnapshot()" aria-label="職涯快照" class="snap-btn group hidden items-center gap-1.5 bg-slate/10 hover:bg-slate text-slate hover:text-card font-q font-semibold text-xs px-3 py-1.5 rounded-full transition"><i class="fas fa-chart-pie text-[11px]"></i><span class="hidden sm:inline">職涯快照</span></button>
     </div>
@@ -89,7 +110,7 @@ tailwind.config = {
 </nav>
 
 <!-- ===== HERO ===== -->
-<header class="relative pt-28 md:pt-32 pb-16 px-6 overflow-hidden">
+<header class="relative pt-20 md:pt-32 pb-10 md:pb-16 px-6 overflow-hidden">
   <div class="outline-num absolute -left-2 top-56 text-[12rem] md:text-[20rem] select-none pointer-events-none">01</div>
   <div class="vtext absolute right-4 top-28 text-[11px] font-q font-semibold tracking-widest text-slate hidden md:block">MINDY &nbsp;©&nbsp; 2026</div>
 
@@ -108,7 +129,7 @@ tailwind.config = {
 
       <!-- 手機版主視覺：縮小放在標題右方 -->
       <div class="md:hidden absolute top-28 right-0 w-28 z-0">
-        <img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="w-full rounded-2xl softshadow object-cover">
+        <picture><source srcset="images/hero-visual.webp" type="image/webp"><img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="w-full rounded-2xl softshadow object-cover"></picture>
         <div class="absolute -bottom-2 -left-2 bg-ink text-card font-q font-bold text-[9px] px-2.5 py-1 rounded-full">10+ 年</div>
       </div>
 
@@ -132,7 +153,7 @@ tailwind.config = {
     <div class="hidden md:flex md:col-span-5 relative justify-center">
       <div class="circ absolute -left-6 top-6 w-40 h-40 md:w-56 md:h-56 hidden md:block"></div>
       <div class="relative w-64 md:w-full max-w-sm">
-        <img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="sway w-full rounded-[2.5rem] softshadow object-cover">
+        <picture><source srcset="images/hero-visual.webp" type="image/webp"><img src="images/hero-visual.jpg" alt="Mindy 主視覺插畫" class="sway w-full rounded-[2.5rem] softshadow object-cover"></picture>
         <div class="absolute -bottom-3 -left-3 bg-ink text-card font-q font-bold text-xs px-4 py-2 rounded-full">10+ 年經驗</div>
       </div>
     </div>
@@ -140,7 +161,7 @@ tailwind.config = {
 </header>
 
 <!-- ===== ABOUT (HELLO) ===== -->
-<section id="about" class="relative py-20 px-6">
+<section id="about" class="relative py-12 md:py-20 px-6">
   <div class="outline-num absolute right-0 top-10 text-[12rem] md:text-[18rem] select-none pointer-events-none">02</div>
   <div class="max-w-6xl mx-auto relative">
     <div class="flex items-center gap-4 mb-12">
@@ -151,17 +172,17 @@ tailwind.config = {
 
     <div class="relative">
       <!-- 照片：浮動塞進內容、靠左上，文字環繞 -->
-      <div class="float-left w-36 sm:w-48 md:w-72 mr-5 md:mr-8 mb-3 md:mb-5 reveal-left">
+      <div class="float-left w-36 sm:w-48 md:w-60 mr-5 md:mr-8 mb-3 md:mb-5 reveal-left">
         <div class="relative">
           <div class="bg-gradient-to-b from-slateLt to-slate rounded-[1.4rem] md:rounded-[2.5rem] p-1.5 md:p-2.5 softshadow">
-            <img src="images/profile.jpg" alt="李旻眞 Mindy 形象照" class="w-full aspect-[4/5] object-cover object-top rounded-[1rem] md:rounded-[2rem]">
+            <picture><source srcset="images/profile.webp" type="image/webp"><img src="images/profile.jpg" alt="李旻眞 Mindy 形象照" class="w-full aspect-[4/5] object-cover object-top rounded-[1rem] md:rounded-[2rem]" loading="lazy"></picture>
           </div>
           <span class="font-hand text-slate text-base md:text-2xl absolute -right-1 md:-right-2 -bottom-2 md:-bottom-3 bg-card px-2.5 md:px-3 rounded-full softshadow">Hi, I'm Mindy!</span>
         </div>
       </div>
 
       <h2 class="reveal-left round font-extrabold text-4xl md:text-6xl mb-5"><span class="text-slate text-4xl align-top">“</span>HELLO<span class="text-slate">.</span></h2>
-        <div class="reveal-left font-q text-sub leading-relaxed space-y-3 max-w-2xl mb-10 text-[15px]">
+        <div class="reveal-left font-q text-sub leading-relaxed space-y-3 mb-10 text-[15px]">
           <p>我是 <b class="text-ink">Mindy 旻眞</b>，畢業於大同大學工業設計系，目前就讀高雄師範大學視覺傳達設計碩士，擁有 10 年 UI 介面、使用者體驗與平面設計經驗。從一人設計到團隊型大型專案，從停車 App 到醫療系統，參與多項政府專案型系統、民間企業形象網站、醫療病歷透析系統，以及 SaaS 平台與商城的介面設計。</p>
           <p>我享受與客戶訪談、釐清需求的過程。現在電子化系統越來越普及，使用者年齡範圍也越來越廣——設計不該只有好看，更要好用。對我來說，從不同視角拆解問題、做出更友善的系統，是一段有趣的腦力激盪；我習慣先梳理使用者流程，再進入視覺與互動設計階段。</p>
         </div>
@@ -264,7 +285,7 @@ tailwind.config = {
           </div>
           <div class="reveal-right" style="transition-delay:1s">
             <div class="round font-bold text-lg mb-4 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>Skill</div>
-            <div class="grid grid-cols-4 gap-2.5 mb-5">
+            <div class="grid grid-cols-5 gap-2 mb-4 max-w-xs">
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/figma.svg" alt="Figma" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Figma</div></div>
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/photoshop.svg" alt="Photoshop" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Photoshop</div></div>
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/illustrator.svg" alt="Illustrator" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Illustrator</div></div>
@@ -272,19 +293,19 @@ tailwind.config = {
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/sketch.svg" alt="Sketch" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Sketch</div></div>
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/html5.svg" alt="HTML5" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">HTML</div></div>
               <div class="text-center"><div class="aspect-square bg-card rounded-2xl softshadow p-2.5"><img src="images/logos/css3.svg" alt="CSS3" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">CSS</div></div>
-              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><img src="images/logos/capcut.png" alt="CapCut" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">CapCut</div></div>
-              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2 overflow-hidden"><img src="images/logos/rhino.jpg" alt="Rhino" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Rhino</div></div>
+              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><picture><source srcset="images/logos/capcut.webp" type="image/webp"><img src="images/logos/capcut.png" alt="CapCut" class="w-full h-full object-contain" loading="lazy"></picture></div><div class="font-q text-[10px] text-sub mt-1.5">CapCut</div></div>
+              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2 overflow-hidden"><picture><source srcset="images/logos/rhino.webp" type="image/webp"><img src="images/logos/rhino.jpg" alt="Rhino" class="w-full h-full object-contain" loading="lazy"></picture></div><div class="font-q text-[10px] text-sub mt-1.5">Rhino</div></div>
+            </div>
+            <div class="round font-bold text-sm mb-3 inline-flex items-center gap-2 text-sub"><span class="w-3.5 h-1 bg-slate/60 rounded"></span>AI Use</div>
+            <div class="grid grid-cols-5 gap-2 mb-5 max-w-xs">
+              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><img src="images/logos/claude.svg" alt="Claude" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Claude</div></div>
+              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><picture><source srcset="images/logos/gemini.webp" type="image/webp"><img src="images/logos/gemini.png" alt="Gemini" class="w-full h-full object-contain" loading="lazy"></picture></div><div class="font-q text-[10px] text-sub mt-1.5">Gemini</div></div>
+              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><picture><source srcset="images/logos/chatgpt.webp" type="image/webp"><img src="images/logos/chatgpt.png" alt="ChatGPT" class="w-full h-full object-contain" loading="lazy"></picture></div><div class="font-q text-[10px] text-sub mt-1.5">ChatGPT</div></div>
             </div>
             <div class="space-y-3">
-              <div><div class="flex justify-between font-q text-xs mb-1"><span>UI / UX Design</span><span class="text-sub">85%</span></div><div class="h-1.5 bg-cloud rounded-full"><div class="h-1.5 w-[85%] bg-slate rounded-full"></div></div></div>
-              <div><div class="flex justify-between font-q text-xs mb-1"><span>Graphic Design</span><span class="text-sub">90%</span></div><div class="h-1.5 bg-cloud rounded-full"><div class="h-1.5 w-[90%] bg-slate rounded-full"></div></div></div>
+              <div><div class="flex justify-between font-q text-xs mb-1"><span>UI / UX Design</span><span class="text-sub">90%</span></div><div class="h-1.5 bg-cloud rounded-full"><div class="h-1.5 w-[90%] bg-slate rounded-full"></div></div></div>
+              <div><div class="flex justify-between font-q text-xs mb-1"><span>Graphic Design</span><span class="text-sub">85%</span></div><div class="h-1.5 bg-cloud rounded-full"><div class="h-1.5 w-[85%] bg-slate rounded-full"></div></div></div>
               <div><div class="flex justify-between font-q text-xs mb-1"><span>Web Frontend</span><span class="text-sub">70%</span></div><div class="h-1.5 bg-cloud rounded-full"><div class="h-1.5 w-[70%] bg-slate rounded-full"></div></div></div>
-            </div>
-            <div class="round font-bold text-lg mt-6 mb-4 inline-flex items-center gap-2"><span class="w-5 h-1 bg-slate rounded"></span>AI Use</div>
-            <div class="grid grid-cols-4 gap-2.5">
-              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><img src="images/logos/claude.svg" alt="Claude" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Claude</div></div>
-              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><img src="images/logos/gemini.png" alt="Gemini" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">Gemini</div></div>
-              <div class="text-center"><div class="aspect-square bg-white rounded-2xl softshadow p-2.5 overflow-hidden"><img src="images/logos/chatgpt.png" alt="ChatGPT" class="w-full h-full object-contain"></div><div class="font-q text-[10px] text-sub mt-1.5">ChatGPT</div></div>
             </div>
           </div>
         </div>
@@ -293,7 +314,7 @@ tailwind.config = {
 </section>
 
 <!-- ===== WHAT I DO ===== -->
-<section id="dowhat" class="py-16 px-6">
+<section id="dowhat" class="py-10 md:py-16 px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <span class="font-hand text-slate text-3xl">what I can do</span>
@@ -338,7 +359,7 @@ tailwind.config = {
 </section>
 
 <!-- ===== WORK ===== -->
-<section id="work" class="relative py-16 px-6">
+<section id="work" class="relative py-10 md:py-16 px-6">
   <div class="outline-num absolute left-0 bottom-0 text-[12rem] md:text-[18rem] select-none pointer-events-none">03</div>
   <div class="max-w-6xl mx-auto relative">
     <div class="flex items-center gap-4 mb-12">
@@ -348,7 +369,7 @@ tailwind.config = {
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       <a href="project/project01.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-48 overflow-hidden"><img src="project/images/project01/醫療系統-card.jpg" alt="醫學中心醫療系統" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-48 overflow-hidden"><picture><source srcset="project/images/project01/醫療系統-card.webp" type="image/webp"><img src="project/images/project01/醫療系統-card.jpg" alt="醫學中心醫療系統" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">Web</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">Medical</span></div>
           <div class="flex items-center justify-between gap-2">
@@ -359,7 +380,7 @@ tailwind.config = {
         </div>
       </a>
       <a href="project/project05.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-48 overflow-hidden"><img src="project/images/project05/hero.jpg" alt="直播電商商城" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500"></div>
+        <div class="h-48 overflow-hidden"><picture><source srcset="project/images/project05/hero.webp" type="image/webp"><img src="project/images/project05/hero.jpg" alt="直播電商商城" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">Web</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">Live Commerce</span></div>
           <div class="flex items-center justify-between gap-2">
@@ -370,7 +391,7 @@ tailwind.config = {
         </div>
       </a>
       <a href="project/project02.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-48 overflow-hidden"><img src="project/images/project04/careloop-petcare.jpg" alt="CareLoop 毛孩照護圈" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-48 overflow-hidden"><picture><source srcset="project/images/project04/careloop-petcare.webp" type="image/webp"><img src="project/images/project04/careloop-petcare.jpg" alt="CareLoop 毛孩照護圈" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">App</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">AI for Pets</span></div>
           <div class="flex items-center justify-between gap-2">
@@ -381,7 +402,7 @@ tailwind.config = {
         </div>
       </a>
       <a href="project/project03.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-48 overflow-hidden"><img src="project/images/project03/hsogovWeb.png" alt="政府機構相關網站" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-48 overflow-hidden"><picture><source srcset="project/images/project03/hsogovWeb.webp" type="image/webp"><img src="project/images/project03/hsogovWeb.png" alt="政府機構相關網站" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <div class="flex gap-2 mb-2 font-q text-xs"><span class="bg-slate text-card px-2.5 py-1 rounded-full font-bold">Web</span><span class="bg-cloud px-2.5 py-1 rounded-full text-ink">Official</span></div>
           <div class="flex items-center justify-between gap-2">
@@ -403,7 +424,7 @@ tailwind.config = {
 </section>
 
 <!-- ===== GRAPHIC DESIGN ===== -->
-<section id="graphic" class="py-16 px-6">
+<section id="graphic" class="py-10 md:py-16 px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-10">
       <span class="font-hand text-slate text-3xl">graphic design</span>
@@ -411,7 +432,7 @@ tailwind.config = {
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       <a href="graphic/graphic01.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-60 overflow-hidden"><img src="images/g1.png" alt="品牌識別設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-60 overflow-hidden"><picture><source srcset="images/g1.webp" type="image/webp"><img src="images/g1.png" alt="品牌識別設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <span class="font-q text-xs font-bold text-slate tracking-wider uppercase">Brand Identity</span>
           <div class="flex items-center justify-between gap-2 mt-0.5">
@@ -421,7 +442,7 @@ tailwind.config = {
         </div>
       </a>
       <a href="graphic/graphic02.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-60 overflow-hidden"><img src="images/g2.png" alt="包裝/海報設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-60 overflow-hidden"><picture><source srcset="images/g2.webp" type="image/webp"><img src="images/g2.png" alt="包裝/海報設計" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <span class="font-q text-xs font-bold text-slate tracking-wider uppercase">Packaging ＋ Poster</span>
           <div class="flex items-center justify-between gap-2 mt-0.5">
@@ -431,7 +452,7 @@ tailwind.config = {
         </div>
       </a>
       <a href="graphic/graphic03.html" class="group bg-card rounded-[1.6rem] overflow-hidden softshadow hover:-translate-y-1.5 transition reveal">
-        <div class="h-60 overflow-hidden"><img src="images/g3.png" alt="貼圖插畫繪製" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+        <div class="h-60 overflow-hidden"><picture><source srcset="images/g3.webp" type="image/webp"><img src="images/g3.png" alt="貼圖插畫繪製" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" loading="lazy"></picture></div>
         <div class="p-5">
           <span class="font-q text-xs font-bold text-slate tracking-wider uppercase">Illustration</span>
           <div class="flex items-center justify-between gap-2 mt-0.5">

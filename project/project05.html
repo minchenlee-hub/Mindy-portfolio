@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>直播電商商城 | Live Commerce Mall</title>
+    <meta name="description" content="直播電商商城前台改版的設計原型，從首頁、商品到購物車、結帳與會員中心，完整覆蓋直播帶貨的購物流程。">
+    <meta property="og:title" content="直播電商商城 | Live Commerce Mall">
+    <meta property="og:description" content="直播電商商城前台改版的設計原型，從首頁、商品到購物車、結帳與會員中心，完整覆蓋直播帶貨的購物流程。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://minchenlee-hub.github.io/Mindy-portfolio/project/images/project05/hero.jpg">
+    <meta property="og:url" content="https://minchenlee-hub.github.io/Mindy-portfolio/project/project05.html">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="/images/myicon.png">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -48,7 +55,7 @@
     <!-- 導航列  -->
     <nav class="fixed top-0 inset-x-0 z-50 px-4 pt-4">
       <div class="max-w-6xl mx-auto bg-card/85 backdrop-blur softshadow rounded-full h-14 flex items-center justify-between px-5">
-        <a href="../index.html" class="round text-xl font-extrabold flex items-center gap-2"><img src="../images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover">Minchen</a>
+        <a href="../index.html" class="round text-xl font-extrabold flex items-center gap-2"><picture><source srcset="../images/avatar.webp" type="image/webp"><img src="../images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover"></picture>Minchen</a>
         <a href="../index.html" class="round font-bold inline-flex items-center gap-2 bg-ink text-card px-5 py-2 rounded-full hover:bg-slate transition text-sm"><i class="fas fa-arrow-left"></i> 回首頁</a>
       </div>
     </nav>
@@ -59,7 +66,7 @@
       <div class="outline-num absolute -left-2 top-24 text-[9rem] md:text-[15rem] select-none pointer-events-none">02</div>
       <div class="vtext absolute right-4 top-28 text-[11px] font-q font-semibold tracking-widest text-slate hidden md:block">MINDY &nbsp;©&nbsp; 2026</div>
 
-      <img src="images/project05/hero.jpg" alt="Banner Background" class="absolute inset-0 w-full h-full object-contain object-left opacity-20 z-0 pointer-events-none select-none" style="-webkit-mask-image: linear-gradient(to right, #000 32%, transparent 52%); mask-image: linear-gradient(to right, #000 32%, transparent 52%);">
+      <picture><source srcset="images/project05/hero.webp" type="image/webp"><img src="images/project05/hero.jpg" alt="Banner Background" class="absolute inset-0 w-full h-full object-contain object-left opacity-20 z-0 pointer-events-none select-none" style="-webkit-mask-image: linear-gradient(to right, #000 32%, transparent 52%); mask-image: linear-gradient(to right, #000 32%, transparent 52%);"></picture>
 
       <div class="max-w-5xl mx-auto relative z-10">
         <span class="font-hand text-slate text-3xl">Case Study</span>
@@ -100,7 +107,9 @@
 
         <!-- 主視覺 Mockup -->
         <div class="mb-20 rounded-2xl overflow-hidden softshadow bg-card fade-in-up">
-            <img src="images/project05/theme.jpg" alt="商城首頁主視覺" class="w-full h-auto object-cover">
+            <div class="max-h-[420px] sm:max-h-[560px] overflow-y-auto">
+                <picture><source srcset="images/project05/theme.webp" type="image/webp"><img src="images/project05/theme.jpg" alt="商城首頁主視覺" class="w-full h-auto object-cover block" loading="lazy"></picture>
+            </div>
         </div>
 
         <!-- 專案背景與目標 -->
@@ -119,36 +128,146 @@
         </div>
 
         <!-- 設計重點 -->
-        <div class="grid md:grid-cols-3 gap-12 mb-10">
-            <div class="md:col-span-1">
-                <h2 class="round text-2xl font-bold mb-4 sticky top-24 text-slate">設計重點<br><span class="text-slateLt text-lg font-normal">Highlights</span></h2>
-            </div>
-            <div class="md:col-span-2 space-y-8">
+        <div class="mb-20">
+            <h2 class="round text-2xl font-bold mb-8 text-slate">設計重點<span class="text-slateLt text-lg font-normal ml-2">Highlights</span></h2>
+            <div class="grid sm:grid-cols-2 gap-5">
 
                 <!-- 重點 1 -->
-                <div>
-                    <h3 class="round text-xl font-bold mb-2 text-ink">1. 為「直播帶貨」而生的購物流程</h3>
-                    <p class="text-gray-600 mb-4">
+                <div class="bg-card rounded-2xl softshadow p-6">
+                    <div class="w-10 h-10 rounded-full bg-slate/10 grid place-items-center text-slate mb-3"><i class="fas fa-cart-shopping"></i></div>
+                    <h3 class="round text-lg font-bold mb-2 text-ink">1. 為「直播帶貨」而生的購物流程</h3>
+                    <p class="text-gray-600 text-sm">
                         購物車以「賣家 / 場次」分組拆成多台，結帳時按組拆成獨立訂單；並針對四種結帳模式（整台一起結、可勾選分批、棄標、暫停收單）設計不同的互動與狀態，讓直播特有的購物節奏在介面上清楚呈現。
                     </p>
                 </div>
 
                 <!-- 重點 2 -->
-                <div>
-                    <h3 class="round text-xl font-bold mb-2 text-ink">2. 可即時切換的主題與裝置預覽系統</h3>
-                    <p class="text-gray-600 mb-4">
+                <div class="bg-card rounded-2xl softshadow p-6">
+                    <div class="w-10 h-10 rounded-full bg-slate/10 grid place-items-center text-slate mb-3"><i class="fas fa-palette"></i></div>
+                    <h3 class="round text-lg font-bold mb-2 text-ink">2. 可即時切換的主題與裝置預覽系統</h3>
+                    <p class="text-gray-600 text-sm">
                         建立 8 組主題色與密度（間距）token，透過浮動工具列即時切換全站配色、間距與裝置寬度（手機／平板／桌機），讓設計與利害關係人能在同一個原型上快速比較不同情境，加速決策。
                     </p>
                 </div>
 
                 <!-- 重點 3 -->
-                <div>
-                    <h3 class="round text-xl font-bold mb-2 text-ink">3. 一致的設計系統，快速組裝頁面</h3>
-                    <p class="text-gray-600 mb-4">
+                <div class="bg-card rounded-2xl softshadow p-6">
+                    <div class="w-10 h-10 rounded-full bg-slate/10 grid place-items-center text-slate mb-3"><i class="fas fa-shapes"></i></div>
+                    <h3 class="round text-lg font-bold mb-2 text-ink">3. 一致的設計系統，快速組裝頁面</h3>
+                    <p class="text-gray-600 text-sm">
                         以 design token（顏色／間距／陰影）與元件庫為基礎，涵蓋首頁、商品、購物車、結帳、會員中心等 16 個頁面；流程確認後可直接「翻譯」到主專案實作，降低設計與開發的落差。
                     </p>
                 </div>
 
+                <!-- 重點 4 -->
+                <div class="bg-card rounded-2xl softshadow p-6">
+                    <div class="w-10 h-10 rounded-full bg-slate/10 grid place-items-center text-slate mb-3"><i class="fas fa-bullhorn"></i></div>
+                    <h3 class="round text-lg font-bold mb-2 text-ink">4. 讓營運人員自行設定的後台行銷活動工具</h3>
+                    <p class="text-gray-600 text-sm">
+                        除了前台商城，也設計了後台行銷活動管理介面，讓營運人員不需工程協助，就能自行上架與編輯限時優惠、滿額免運等活動內容（操作示範見下方 Demo 影片）。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 關鍵決策 -->
+        <div class="grid md:grid-cols-3 gap-12 mb-20">
+            <div class="md:col-span-1">
+                <h2 class="round text-2xl font-bold mb-4 sticky top-24 text-slate">關鍵決策<br><span class="text-slateLt text-lg font-normal">Key Decision</span></h2>
+            </div>
+            <div class="md:col-span-2">
+                <h3 class="round text-xl font-bold mb-2 text-ink">直播亮點設計・「期間首購後免運」提示設計迭代</h3>
+                <p class="text-gray-600 mb-2">
+                    一個牽涉雙來源、四觸點、兩種使用者狀態的免運活動，如何從一整排警示色提示框，收斂成結帳頁裡一條使用者掃過去就懂的淺色提示列。
+                </p>
+                <p class="text-sm text-slate font-q font-semibold mb-8">4 個介面觸點・36 次迭代紀錄</p>
+
+                <h4 class="round text-lg font-bold mb-2 text-ink">背景</h4>
+                <p class="text-gray-600 mb-3">
+                    檔期內第一次下單付運費，之後維持同樣配送方式與地點就一路免運。規則單純，但免運來源有兩種、提示會出現在四個頁面、使用者又分「首購前／後」兩種狀態，訊息該顯示什麼每次都不一樣。
+                </p>
+                <p class="text-gray-600 mb-8 border-l-2 border-slate/40 pl-4 italic">
+                    最早的版本把這些都攤開寫：兩處提示框、一顆要手動點的「套用」按鈕、一條警示黃的提示列。能動，但黃色第一眼容易被讀成「訂單有問題」，不是「有優惠」。
+                </p>
+
+                <h4 class="round text-lg font-bold mb-4 text-ink">五個收斂的決策</h4>
+                <div class="space-y-5 mb-10">
+                    <div class="flex gap-4">
+                        <span class="shrink-0 w-7 h-7 rounded-full bg-slate text-card grid place-items-center text-xs font-bold">1</span>
+                        <div>
+                            <p class="font-bold text-ink text-sm">位置與步驟</p>
+                            <p class="text-gray-600 text-sm">購物車＋結帳頁各一框、要手動按「套用」→ 只留結帳頁、進頁自動選好免運配送。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="shrink-0 w-7 h-7 rounded-full bg-slate text-card grid place-items-center text-xs font-bold">2</span>
+                        <div>
+                            <p class="font-bold text-ink text-sm">色彩與用詞</p>
+                            <p class="text-gray-600 text-sm">警示黃、「首購」易誤讀 → 主色淺底列，定案「期間首購」畫出時間邊界。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="shrink-0 w-7 h-7 rounded-full bg-slate text-card grid place-items-center text-xs font-bold">3</span>
+                        <div>
+                            <p class="font-bold text-ink text-sm">已解鎖的呈現</p>
+                            <p class="text-gray-600 text-sm">純文字條列配送方式與地點 → 白底卡片，方式與地點分兩段，掃視更快。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="shrink-0 w-7 h-7 rounded-full bg-slate text-card grid place-items-center text-xs font-bold">4</span>
+                        <div>
+                            <p class="font-bold text-ink text-sm">付款前防呆</p>
+                            <p class="text-gray-600 text-sm">沒注意切換配送、默默多付運費 → 去付款前跳出「確定不調整嗎？」。</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="shrink-0 w-7 h-7 rounded-full bg-slate text-card grid place-items-center text-xs font-bold">5</span>
+                        <div>
+                            <p class="font-bold text-ink text-sm">規則衝突</p>
+                            <p class="text-gray-600 text-sm">免運進行中滿千門檻仍並存 → 檔期進行中時，滿千門檻暫時休眠。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="round text-lg font-bold mb-4 text-ink">最終呈現</h4>
+                <div class="bg-card rounded-2xl softshadow p-6 mb-3">
+                    <p class="text-xs text-gray-400 mb-3">結帳頁・訂單明細區塊（視覺重建）</p>
+                    <div class="rounded-xl border border-cloud/60 bg-paper p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-bold text-sm text-ink">晚間搶購場 訂單明細</span>
+                            <span class="text-xs bg-slate/10 text-slate px-2 py-0.5 rounded-full">常溫</span>
+                        </div>
+                        <div class="bg-slate/10 rounded-lg p-3 flex gap-2 items-start">
+                            <i class="fas fa-truck text-slate mt-0.5"></i>
+                            <div class="text-sm">
+                                <p class="text-ink"><b>已符合期間首購後免運</b>，請選擇相同配送方式與地點享免運：</p>
+                                <p class="text-gray-500 mt-1">宅配・台北市信義區（首購地址）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mb-10">單一位置、零手動步驟、付款前防誤付——五個決策收斂成的最終版本。</p>
+
+                <h4 class="round text-lg font-bold mb-4 text-ink">這個案例展示的能力</h4>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-card rounded-2xl softshadow p-5">
+                        <p class="font-bold text-ink text-sm mb-1"><i class="fas fa-compress text-slate mr-1.5"></i>規則收斂</p>
+                        <p class="text-gray-600 text-sm">把多來源、多狀態的業務邏輯收斂成單一閱讀點。</p>
+                    </div>
+                    <div class="bg-card rounded-2xl softshadow p-5">
+                        <p class="font-bold text-ink text-sm mb-1"><i class="fas fa-pen-nib text-slate mr-1.5"></i>文案校準</p>
+                        <p class="text-gray-600 text-sm">為語意精準反覆修詞，不滿足於「看起來合理」。</p>
+                    </div>
+                    <div class="bg-card rounded-2xl softshadow p-5">
+                        <p class="font-bold text-ink text-sm mb-1"><i class="fas fa-shield-halved text-slate mr-1.5"></i>主動防呆</p>
+                        <p class="text-gray-600 text-sm">攔截使用者會吃虧的情境，而非被動提供資訊。</p>
+                    </div>
+                    <div class="bg-card rounded-2xl softshadow p-5">
+                        <p class="font-bold text-ink text-sm mb-1"><i class="fas fa-palette text-slate mr-1.5"></i>色彩語意判斷</p>
+                        <p class="text-gray-600 text-sm">警示 vs 優惠，顏色服務於訊息本質。</p>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -158,43 +277,109 @@
         </div>
 
         <p class="text-gray-500 text-sm mb-8">依購物流程：瀏覽 → 選購 → 結帳 → 會員</p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-5 md:gap-6 mb-8">
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-1-home.jpg" alt="商城首頁" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">首頁（直播公告・主題館）</p>
-             </div>
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-2-category.jpg" alt="商品分類頁" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">商品分類（篩選・列表）</p>
-             </div>
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-3-bundle.jpg" alt="任選組合選規格" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">任選組合・選規格</p>
-             </div>
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-4-cart.jpg" alt="直播搶購購物車" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">購物車（直播場次・挑選規格）</p>
-             </div>
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-5-checkout.jpg" alt="多賣家分組結帳" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">結帳（多賣家/場次分組）</p>
-             </div>
-             <div class="space-y-3">
-                 <div class="bg-card rounded-2xl overflow-hidden softshadow">
-                      <img src="images/project05/shop-6-member.jpg" alt="會員中心我的訂單" class="w-full h-auto object-cover">
-                 </div>
-                 <p class="text-center text-sm text-gray-500">會員中心・我的訂單</p>
-             </div>
+
+        <div class="relative mb-8" id="screensCarousel">
+            <div id="screensTrack" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-5 md:gap-6 pb-2 -mx-6 px-6 md:mx-0 md:px-0" style="scrollbar-width:none;-ms-overflow-style:none">
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-1-home.webp" type="image/webp"><img src="images/project05/shop-1-home.jpg" alt="商城首頁" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">首頁（直播公告・主題館）</p>
+                </div>
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-2-category.webp" type="image/webp"><img src="images/project05/shop-2-category.jpg" alt="商品分類頁" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">商品分類（篩選・列表）</p>
+                </div>
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-3-bundle.webp" type="image/webp"><img src="images/project05/shop-3-bundle.jpg" alt="任選組合選規格" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">任選組合・選規格</p>
+                </div>
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-4-cart.webp" type="image/webp"><img src="images/project05/shop-4-cart.jpg" alt="直播搶購購物車" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">購物車（直播場次・挑選規格）</p>
+                </div>
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-5-checkout.webp" type="image/webp"><img src="images/project05/shop-5-checkout.jpg" alt="多賣家分組結帳" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">結帳（多賣家/場次分組）</p>
+                </div>
+                <div class="snap-center shrink-0 w-[68%] sm:w-[42%] md:w-[30%] space-y-3">
+                    <div class="bg-card rounded-2xl overflow-hidden softshadow">
+                        <picture><source srcset="images/project05/shop-6-member.webp" type="image/webp"><img src="images/project05/shop-6-member.jpg" alt="會員中心我的訂單" class="w-full h-auto object-cover" loading="lazy"></picture>
+                    </div>
+                    <p class="text-center text-sm text-gray-500">會員中心・我的訂單</p>
+                </div>
+            </div>
+
+            <button onclick="screensCarouselMove(-1)" aria-label="上一張" class="hidden md:flex absolute left-0 top-[38%] -translate-y-1/2 -translate-x-5 w-11 h-11 rounded-full bg-card softshadow items-center justify-center text-ink hover:bg-slate hover:text-card transition z-10">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="screensCarouselMove(1)" aria-label="下一張" class="hidden md:flex absolute right-0 top-[38%] -translate-y-1/2 translate-x-5 w-11 h-11 rounded-full bg-card softshadow items-center justify-center text-ink hover:bg-slate hover:text-card transition z-10">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div id="screensDots" class="flex justify-center gap-2 mt-5"></div>
+        </div>
+        <style>#screensTrack::-webkit-scrollbar{display:none}</style>
+        <script>
+        (function(){
+            const track = document.getElementById('screensTrack');
+            const dotsWrap = document.getElementById('screensDots');
+            const slides = Array.from(track.children);
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'w-2 h-2 rounded-full bg-cloud transition-all';
+                dot.setAttribute('aria-label', '前往第 ' + (i + 1) + ' 張');
+                dot.onclick = () => slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                dotsWrap.appendChild(dot);
+            });
+            const dots = Array.from(dotsWrap.children);
+
+            function setActive(i) {
+                dots.forEach((d, j) => {
+                    d.classList.toggle('bg-slate', j === i);
+                    d.classList.toggle('w-5', j === i);
+                    d.classList.toggle('bg-cloud', j !== i);
+                });
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) setActive(slides.indexOf(e.target));
+                });
+            }, { root: track, threshold: 0.6 });
+            slides.forEach(s => io.observe(s));
+            setActive(0);
+
+            window.screensCarouselMove = function(dir) {
+                const current = slides.findIndex(s => {
+                    const r = s.getBoundingClientRect();
+                    const tr = track.getBoundingClientRect();
+                    return r.left >= tr.left - 10 && r.left <= tr.left + 10;
+                });
+                const idx = Math.min(slides.length - 1, Math.max(0, (current === -1 ? 0 : current) + dir));
+                slides[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            };
+        })();
+        </script>
+
+        <!-- Demo 影片 -->
+        <div class="mt-20">
+            <h2 class="round text-2xl font-bold mb-4 text-slate text-center">後台行銷活動功能介紹<br><span class="text-slateLt text-lg font-normal">Demo Video</span></h2>
+            <div class="rounded-2xl overflow-hidden softshadow bg-card fade-in-up">
+                <video controls playsinline preload="metadata" poster="images/project05/seedco-demo-poster.jpg" class="w-full h-auto block">
+                    <source src="videos/seedco-marketing-demo.mp4" type="video/mp4">
+                    您的瀏覽器不支援影片播放，請<a href="videos/seedco-marketing-demo.mp4">點此下載觀看</a>。
+                </video>
+            </div>
         </div>
     </article>
 

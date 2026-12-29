@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找不到頁面 | 李旻眞 Minchen Lee</title>
+<meta name="description" content="找不到您要的頁面，回到李旻眞（Minchen Lee）作品集首頁。">
+<link rel="icon" type="image/png" href="images/myicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      paper: '#E9E9E5', card:'#F4F4F1', ink:'#262626', sub:'#6E6E6B',
+      slate:'#5E7193', slateDk:'#47587A', slateLt:'#93A2BE', cloud:'#C9D1E0'
+    },
+    fontFamily: {
+      sans:['"Noto Sans TC"','sans-serif'],
+      round:['"Baloo 2"','"Noto Sans TC"','cursive'],
+      q:['"Quicksand"','"Noto Sans TC"','sans-serif'],
+      hand:['"Caveat"','cursive']
+    }
+  }}
+}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#E9E9E5}
+  .round{font-family:'Baloo 2','Noto Sans TC',cursive}
+  .outline-num{font-family:'Baloo 2',cursive;color:transparent;-webkit-text-stroke:2px rgba(94,113,147,.22);line-height:.8}
+  .softshadow{box-shadow:0 20px 45px -22px rgba(71,88,122,.55)}
+  .circ{border:1.5px solid rgba(94,113,147,.4);border-radius:999px}
+</style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-slate selection:text-paper overflow-x-hidden min-h-screen flex flex-col">
+
+<nav class="px-4 pt-4">
+  <div class="max-w-6xl mx-auto bg-card/85 backdrop-blur softshadow rounded-full h-14 flex items-center px-5">
+    <a href="index.html" class="round text-xl font-extrabold flex items-center gap-2">
+      <img src="images/avatar.png" alt="Mindy" class="w-8 h-8 rounded-full object-cover">Minchen
+    </a>
+  </div>
+</nav>
+
+<main class="relative flex-1 grid place-items-center px-6 py-20 overflow-hidden">
+  <div class="outline-num absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[16rem] md:text-[28rem] select-none pointer-events-none">404</div>
+  <div class="max-w-xl mx-auto text-center relative">
+    <span class="font-hand text-slate text-3xl md:text-4xl">Oops.</span>
+    <h1 class="round font-extrabold leading-snug mt-2 text-3xl md:text-4xl">找不到這個頁面<span class="text-slate">。</span></h1>
+    <p class="font-q text-sub mt-4">您要找的內容可能已經搬家或不存在，回首頁看看其他作品吧。</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="index.html" class="round font-bold inline-flex items-center gap-2 bg-ink text-card px-6 py-3 rounded-full softshadow hover:bg-slate transition hover:-translate-y-0.5">回首頁 <i class="fas fa-arrow-right text-sm"></i></a>
+      <a href="mailto:minchen2100@gmail.com" class="round font-bold inline-flex items-center gap-2 bg-card text-ink px-6 py-3 rounded-full softshadow hover:bg-cloud/60 transition"><i class="fas fa-envelope text-sm text-slate"></i> 聯絡我</a>
+    </div>
+  </div>
+</main>
+
+<footer class="px-6 pb-8">
+  <div class="max-w-6xl mx-auto text-center font-q text-sub text-sm">© 2026 Minchen Lee · Kaohsiung, Taiwan</div>
+</footer>
+
+</body>
+</html>
